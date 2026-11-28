@@ -87,6 +87,7 @@ class DVR_NN(nn.Module):
         epochs = para[1]
         batch_size = para[2]
         alpha = para[3]
+        LS_step = para[4]
         device = self.device
 
         # optim
@@ -100,12 +101,14 @@ class DVR_NN(nn.Module):
         # dataset
         X_train, X_val, Y_train, Y_val = self.create_dataset(x, y)
         train_dataset = TensorDataset(X_train, Y_train)
-        train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=False)
+        train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
         val_dataset = TensorDataset(X_val, Y_val)
-        val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False)
+        val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=True)
 
+        x_train_coef = X_train.to(device)
+        y_train_coef = Y_train.to(device)
         # train
-        logger.info(f'------------------------Joint Training with Orthogonal Loss-------------------------------')
+        logger.info(f'------------------------Training-------------------------------')
         train_loss_list = []
         val_loss_list = []
         ortho_loss_list = []
@@ -134,8 +137,8 @@ class DVR_NN(nn.Module):
                 targets = targets.to(device)
                 targets_real = torch.view_as_real(targets)
                 targets_real = targets_real.to(device)
-                if epochs-epoch<0:
-                    coef = self.DVR_NN_e(batch_x_signal,targets,alpha)
+                if epochs-epoch<LS_step:
+                    coef = self.DVR_NN_e(x_train_coef,y_train_coef,alpha)
                     outputs = self(batch_x_signal,coef)
                 else:
                     outputs = self(batch_x_signal)
@@ -167,8 +170,8 @@ class DVR_NN(nn.Module):
                     targets = targets.to(device)
                     targets_real = torch.view_as_real(targets)
                     targets_real = targets_real.to(device)
-                    if epochs - epoch < 0:
-                        # coef = self.DVR_NN_e(batch_x_signal, targets, alpha)
+                    if epochs - epoch < LS_step:
+                        # coef = self.DVR_NN_e(X_train, Y_train, alpha)
                         val_outputs = self(batch_x_signal, coef)
                     else:
                         val_outputs = self(batch_x_signal)

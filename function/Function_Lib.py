@@ -132,6 +132,13 @@ def get_data(signal,rate=0.6,state=3):
             data = loadmat(data_file)
             xorg = data['x'][0:]
             yorg = data['y_woDPD'][0:]
+        elif signal == 'ILC_OFDM_array_100M_16384':
+            fs = 500e6
+            BW = 100e6
+            data_file = 'data/ILC_signal_100M_fs500M_16384_array_200M.mat'
+            data = loadmat(data_file)
+            xorg = data['x'][0:]
+            yorg = data['u_ideal'][0:]
 
         elif signal == 'NXP_100M':
             fs = 1e9

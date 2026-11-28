@@ -1,0 +1,673 @@
+2026-10-24 23:08:50,190 INFO: ------signal BW100.0M fs500.0MHz------ 
+2026-10-24 23:08:50,190 INFO: ------------------------KFCNN_M50_M219_K2_layer[51, 12, 40]_Phase[102, 8, 80]_Tanh------------------------------- 
+2026-10-24 23:08:50,242 INFO: ------------------------------------------------------------------------------------------------------------------------ 
+2026-10-24 23:08:50,242 INFO: |                    weight name                              |          weight shape          |     number     | 
+2026-10-24 23:08:50,242 INFO: ------------------------------------------------------------------------------------------------------------------------ 
+2026-10-24 23:08:50,242 INFO: | DVR_layers.linear 0.weight                         | torch.Size([12, 51]) | 612        | 
+2026-10-24 23:08:50,242 INFO: | DVR_layers.linear 0.bias                           | torch.Size([12])     | 12         | 
+2026-10-24 23:08:50,243 INFO: | DVR_layers.linear 1.weight                         | torch.Size([40, 12]) | 480        | 
+2026-10-24 23:08:50,243 INFO: | DVR_layers.linear 1.bias                           | torch.Size([40])     | 40         | 
+2026-10-24 23:08:50,243 INFO: | phase_layers.linear 0.weight                       | torch.Size([8, 102]) | 816        | 
+2026-10-24 23:08:50,243 INFO: | phase_layers.linear 0.bias                         | torch.Size([8])      | 8          | 
+2026-10-24 23:08:50,243 INFO: | phase_layers.linear 1.weight                       | torch.Size([80, 8])  | 640        | 
+2026-10-24 23:08:50,243 INFO: | phase_layers.linear 1.bias                         | torch.Size([80])     | 80         | 
+2026-10-24 23:08:50,243 INFO: | linear.weight                                      | torch.Size([2, 182]) | 364        | 
+2026-10-24 23:08:50,243 INFO: ------------------------------------------------------------------------------------------------------------------------ 
+2026-10-24 23:08:50,243 INFO: The total number of parameters: 3052 
+2026-10-24 23:08:50,243 INFO: The parameters of Model KFC_NN: 0.003052M 
+2026-10-24 23:08:50,243 INFO: ------------------------------------------------------------------------------------------------------------------------ 
+2026-10-24 23:08:51,127 INFO: ------------------------Joint Training with Orthogonal Loss------------------------------- 
+2026-10-24 23:08:55,979 INFO: Epoch 001 | Train Loss: 0.0000770 | Val Loss: 0.0000404 | save:1 
+2026-10-24 23:09:00,991 INFO: Epoch 002 | Train Loss: 0.0000324 | Val Loss: 0.0000253 | save:1 
+2026-10-24 23:09:05,363 INFO: Epoch 003 | Train Loss: 0.0000227 | Val Loss: 0.0000220 | save:1 
+2026-10-24 23:09:09,813 INFO: Epoch 004 | Train Loss: 0.0000201 | Val Loss: 0.0000198 | save:1 
+2026-10-24 23:09:14,430 INFO: Epoch 005 | Train Loss: 0.0000185 | Val Loss: 0.0000192 | save:1 
+2026-10-24 23:09:19,577 INFO: Epoch 006 | Train Loss: 0.0000177 | Val Loss: 0.0000187 | save:1 
+2026-10-24 23:09:24,647 INFO: Epoch 007 | Train Loss: 0.0000170 | Val Loss: 0.0000177 | save:1 
+2026-10-24 23:09:29,246 INFO: Epoch 008 | Train Loss: 0.0000165 | Val Loss: 0.0000170 | save:1 
+2026-10-24 23:09:34,340 INFO: Epoch 009 | Train Loss: 0.0000160 | Val Loss: 0.0000162 | save:1 
+2026-10-24 23:09:38,984 INFO: Epoch 010 | Train Loss: 0.0000155 | Val Loss: 0.0000158 | save:1 
+2026-10-24 23:09:43,391 INFO: Epoch 011 | Train Loss: 0.0000151 | Val Loss: 0.0000153 | save:1 
+2026-10-24 23:09:47,941 INFO: Epoch 012 | Train Loss: 0.0000148 | Val Loss: 0.0000147 | save:1 
+2026-10-24 23:09:52,439 INFO: Epoch 013 | Train Loss: 0.0000145 | Val Loss: 0.0000143 | save:1 
+2026-10-24 23:09:57,345 INFO: Epoch 014 | Train Loss: 0.0000143 | Val Loss: 0.0000141 | save:1 
+2026-10-24 23:10:01,749 INFO: Epoch 015 | Train Loss: 0.0000142 | Val Loss: 0.0000142 | save:0 
+2026-10-24 23:10:06,975 INFO: Epoch 016 | Train Loss: 0.0000140 | Val Loss: 0.0000136 | save:1 
+2026-10-24 23:10:11,953 INFO: Epoch 017 | Train Loss: 0.0000138 | Val Loss: 0.0000136 | save:1 
+2026-10-24 23:10:16,424 INFO: Epoch 018 | Train Loss: 0.0000137 | Val Loss: 0.0000135 | save:1 
+2026-10-24 23:10:21,135 INFO: Epoch 019 | Train Loss: 0.0000135 | Val Loss: 0.0000136 | save:0 
+2026-10-24 23:10:26,199 INFO: Epoch 020 | Train Loss: 0.0000133 | Val Loss: 0.0000135 | save:1 
+2026-10-24 23:10:30,677 INFO: Epoch 021 | Train Loss: 0.0000131 | Val Loss: 0.0000133 | save:1 
+2026-10-24 23:10:35,388 INFO: Epoch 022 | Train Loss: 0.0000130 | Val Loss: 0.0000132 | save:1 
+2026-10-24 23:10:39,789 INFO: Epoch 023 | Train Loss: 0.0000128 | Val Loss: 0.0000130 | save:1 
+2026-10-24 23:10:44,373 INFO: Epoch 024 | Train Loss: 0.0000127 | Val Loss: 0.0000130 | save:1 
+2026-10-24 23:10:48,802 INFO: Epoch 025 | Train Loss: 0.0000127 | Val Loss: 0.0000129 | save:1 
+2026-10-24 23:10:53,442 INFO: Epoch 026 | Train Loss: 0.0000127 | Val Loss: 0.0000130 | save:0 
+2026-10-24 23:10:57,926 INFO: Epoch 027 | Train Loss: 0.0000127 | Val Loss: 0.0000131 | save:0 
+2026-10-24 23:11:02,449 INFO: Epoch 028 | Train Loss: 0.0000126 | Val Loss: 0.0000133 | save:0 
+2026-10-24 23:11:06,942 INFO: Epoch 029 | Train Loss: 0.0000125 | Val Loss: 0.0000136 | save:0 
+2026-10-24 23:11:11,366 INFO: Epoch 030 | Train Loss: 0.0000125 | Val Loss: 0.0000137 | save:0 
+2026-10-24 23:11:15,745 INFO: Epoch 031 | Train Loss: 0.0000124 | Val Loss: 0.0000138 | save:0 
+2026-10-24 23:11:20,274 INFO: Epoch 032 | Train Loss: 0.0000124 | Val Loss: 0.0000140 | save:0 
+2026-10-24 23:11:24,765 INFO: Epoch 033 | Train Loss: 0.0000123 | Val Loss: 0.0000144 | save:0 
+2026-10-24 23:11:29,157 INFO: Epoch 034 | Train Loss: 0.0000122 | Val Loss: 0.0000144 | save:0 
+2026-10-24 23:11:33,627 INFO: Epoch 035 | Train Loss: 0.0000121 | Val Loss: 0.0000143 | save:0 
+2026-10-24 23:11:38,168 INFO: Epoch 036 | Train Loss: 0.0000120 | Val Loss: 0.0000130 | save:0 
+2026-10-24 23:11:42,655 INFO: Epoch 037 | Train Loss: 0.0000119 | Val Loss: 0.0000129 | save:0 
+2026-10-24 23:11:47,039 INFO: Epoch 038 | Train Loss: 0.0000119 | Val Loss: 0.0000130 | save:0 
+2026-10-24 23:11:51,449 INFO: Epoch 039 | Train Loss: 0.0000118 | Val Loss: 0.0000127 | save:1 
+2026-10-24 23:11:55,942 INFO: Epoch 040 | Train Loss: 0.0000117 | Val Loss: 0.0000128 | save:0 
+2026-10-24 23:12:00,576 INFO: Epoch 041 | Train Loss: 0.0000116 | Val Loss: 0.0000125 | save:1 
+2026-10-24 23:12:05,252 INFO: Epoch 042 | Train Loss: 0.0000116 | Val Loss: 0.0000126 | save:0 
+2026-10-24 23:12:09,701 INFO: Epoch 043 | Train Loss: 0.0000115 | Val Loss: 0.0000123 | save:1 
+2026-10-24 23:12:14,343 INFO: Epoch 044 | Train Loss: 0.0000115 | Val Loss: 0.0000126 | save:0 
+2026-10-24 23:12:18,881 INFO: Epoch 045 | Train Loss: 0.0000115 | Val Loss: 0.0000130 | save:0 
+2026-10-24 23:12:23,354 INFO: Epoch 046 | Train Loss: 0.0000114 | Val Loss: 0.0000125 | save:0 
+2026-10-24 23:12:27,881 INFO: Epoch 047 | Train Loss: 0.0000113 | Val Loss: 0.0000126 | save:0 
+2026-10-24 23:12:32,443 INFO: Epoch 048 | Train Loss: 0.0000113 | Val Loss: 0.0000126 | save:0 
+2026-10-24 23:12:37,027 INFO: Epoch 049 | Train Loss: 0.0000112 | Val Loss: 0.0000123 | save:0 
+2026-10-24 23:12:41,493 INFO: Epoch 050 | Train Loss: 0.0000112 | Val Loss: 0.0000126 | save:0 
+2026-10-24 23:12:45,962 INFO: Epoch 051 | Train Loss: 0.0000112 | Val Loss: 0.0000127 | save:0 
+2026-10-24 23:12:50,452 INFO: Epoch 052 | Train Loss: 0.0000111 | Val Loss: 0.0000127 | save:0 
+2026-10-24 23:12:54,999 INFO: Epoch 053 | Train Loss: 0.0000111 | Val Loss: 0.0000130 | save:0 
+2026-10-24 23:12:59,396 INFO: Epoch 054 | Train Loss: 0.0000111 | Val Loss: 0.0000136 | save:0 
+2026-10-24 23:13:03,854 INFO: Epoch 055 | Train Loss: 0.0000110 | Val Loss: 0.0000135 | save:0 
+2026-10-24 23:13:08,419 INFO: Epoch 056 | Train Loss: 0.0000110 | Val Loss: 0.0000130 | save:0 
+2026-10-24 23:13:12,986 INFO: Epoch 057 | Train Loss: 0.0000110 | Val Loss: 0.0000137 | save:0 
+2026-10-24 23:13:17,403 INFO: Epoch 058 | Train Loss: 0.0000110 | Val Loss: 0.0000136 | save:0 
+2026-10-24 23:13:21,817 INFO: Epoch 059 | Train Loss: 0.0000110 | Val Loss: 0.0000132 | save:0 
+2026-10-24 23:13:26,408 INFO: Epoch 060 | Train Loss: 0.0000110 | Val Loss: 0.0000134 | save:0 
+2026-10-24 23:13:30,973 INFO: Epoch 061 | Train Loss: 0.0000109 | Val Loss: 0.0000129 | save:0 
+2026-10-24 23:13:35,398 INFO: Epoch 062 | Train Loss: 0.0000109 | Val Loss: 0.0000130 | save:0 
+2026-10-24 23:13:39,794 INFO: Epoch 063 | Train Loss: 0.0000109 | Val Loss: 0.0000129 | save:0 
+2026-10-24 23:13:44,462 INFO: Epoch 064 | Train Loss: 0.0000109 | Val Loss: 0.0000132 | save:0 
+2026-10-24 23:13:49,095 INFO: Epoch 065 | Train Loss: 0.0000109 | Val Loss: 0.0000134 | save:0 
+2026-10-24 23:13:53,493 INFO: Epoch 066 | Train Loss: 0.0000109 | Val Loss: 0.0000134 | save:0 
+2026-10-24 23:13:57,883 INFO: Epoch 067 | Train Loss: 0.0000109 | Val Loss: 0.0000133 | save:0 
+2026-10-24 23:14:02,442 INFO: Epoch 068 | Train Loss: 0.0000109 | Val Loss: 0.0000129 | save:0 
+2026-10-24 23:14:07,012 INFO: Epoch 069 | Train Loss: 0.0000108 | Val Loss: 0.0000127 | save:0 
+2026-10-24 23:14:11,383 INFO: Epoch 070 | Train Loss: 0.0000108 | Val Loss: 0.0000123 | save:1 
+2026-10-24 23:14:15,867 INFO: Epoch 071 | Train Loss: 0.0000108 | Val Loss: 0.0000117 | save:1 
+2026-10-24 23:14:20,236 INFO: Epoch 072 | Train Loss: 0.0000108 | Val Loss: 0.0000117 | save:0 
+2026-10-24 23:14:24,881 INFO: Epoch 073 | Train Loss: 0.0000108 | Val Loss: 0.0000114 | save:1 
+2026-10-24 23:14:29,292 INFO: Epoch 074 | Train Loss: 0.0000109 | Val Loss: 0.0000123 | save:0 
+2026-10-24 23:14:33,830 INFO: Epoch 075 | Train Loss: 0.0000109 | Val Loss: 0.0000130 | save:0 
+2026-10-24 23:14:38,203 INFO: Epoch 076 | Train Loss: 0.0000109 | Val Loss: 0.0000139 | save:0 
+2026-10-24 23:14:42,791 INFO: Epoch 077 | Train Loss: 0.0000109 | Val Loss: 0.0000146 | save:0 
+2026-10-24 23:14:47,219 INFO: Epoch 078 | Train Loss: 0.0000109 | Val Loss: 0.0000134 | save:0 
+2026-10-24 23:14:51,620 INFO: Epoch 079 | Train Loss: 0.0000108 | Val Loss: 0.0000129 | save:0 
+2026-10-24 23:14:55,973 INFO: Epoch 080 | Train Loss: 0.0000108 | Val Loss: 0.0000124 | save:0 
+2026-10-24 23:15:00,638 INFO: Epoch 081 | Train Loss: 0.0000108 | Val Loss: 0.0000122 | save:0 
+2026-10-24 23:15:05,084 INFO: Epoch 082 | Train Loss: 0.0000108 | Val Loss: 0.0000125 | save:0 
+2026-10-24 23:15:09,533 INFO: Epoch 083 | Train Loss: 0.0000108 | Val Loss: 0.0000123 | save:0 
+2026-10-24 23:15:13,950 INFO: Epoch 084 | Train Loss: 0.0000108 | Val Loss: 0.0000124 | save:0 
+2026-10-24 23:15:18,549 INFO: Epoch 085 | Train Loss: 0.0000107 | Val Loss: 0.0000123 | save:0 
+2026-10-24 23:15:22,984 INFO: Epoch 086 | Train Loss: 0.0000107 | Val Loss: 0.0000124 | save:0 
+2026-10-24 23:15:27,379 INFO: Epoch 087 | Train Loss: 0.0000107 | Val Loss: 0.0000125 | save:0 
+2026-10-24 23:15:31,772 INFO: Epoch 088 | Train Loss: 0.0000106 | Val Loss: 0.0000123 | save:0 
+2026-10-24 23:15:36,385 INFO: Epoch 089 | Train Loss: 0.0000106 | Val Loss: 0.0000120 | save:0 
+2026-10-24 23:15:40,862 INFO: Epoch 090 | Train Loss: 0.0000106 | Val Loss: 0.0000119 | save:0 
+2026-10-24 23:15:45,261 INFO: Epoch 091 | Train Loss: 0.0000106 | Val Loss: 0.0000118 | save:0 
+2026-10-24 23:15:49,661 INFO: Epoch 092 | Train Loss: 0.0000106 | Val Loss: 0.0000120 | save:0 
+2026-10-24 23:15:54,234 INFO: Epoch 093 | Train Loss: 0.0000105 | Val Loss: 0.0000124 | save:0 
+2026-10-24 23:15:58,684 INFO: Epoch 094 | Train Loss: 0.0000105 | Val Loss: 0.0000130 | save:0 
+2026-10-24 23:16:03,078 INFO: Epoch 095 | Train Loss: 0.0000106 | Val Loss: 0.0000137 | save:0 
+2026-10-24 23:16:07,488 INFO: Epoch 096 | Train Loss: 0.0000106 | Val Loss: 0.0000136 | save:0 
+2026-10-24 23:16:12,108 INFO: Epoch 097 | Train Loss: 0.0000105 | Val Loss: 0.0000135 | save:0 
+2026-10-24 23:16:16,626 INFO: Epoch 098 | Train Loss: 0.0000105 | Val Loss: 0.0000135 | save:0 
+2026-10-24 23:16:21,088 INFO: Epoch 099 | Train Loss: 0.0000105 | Val Loss: 0.0000137 | save:0 
+2026-10-24 23:16:25,490 INFO: Epoch 100 | Train Loss: 0.0000104 | Val Loss: 0.0000140 | save:0 
+2026-10-24 23:16:30,014 INFO: Epoch 101 | Train Loss: 0.0000104 | Val Loss: 0.0000138 | save:0 
+2026-10-24 23:16:34,512 INFO: Epoch 102 | Train Loss: 0.0000104 | Val Loss: 0.0000127 | save:0 
+2026-10-24 23:16:38,899 INFO: Epoch 103 | Train Loss: 0.0000103 | Val Loss: 0.0000117 | save:0 
+2026-10-24 23:16:43,300 INFO: Epoch 104 | Train Loss: 0.0000103 | Val Loss: 0.0000113 | save:1 
+2026-10-24 23:16:47,813 INFO: Epoch 105 | Train Loss: 0.0000102 | Val Loss: 0.0000111 | save:1 
+2026-10-24 23:16:52,330 INFO: Epoch 106 | Train Loss: 0.0000102 | Val Loss: 0.0000110 | save:1 
+2026-10-24 23:16:56,725 INFO: Epoch 107 | Train Loss: 0.0000101 | Val Loss: 0.0000108 | save:1 
+2026-10-24 23:17:01,259 INFO: Epoch 108 | Train Loss: 0.0000101 | Val Loss: 0.0000107 | save:1 
+2026-10-24 23:17:06,056 INFO: Epoch 109 | Train Loss: 0.0000101 | Val Loss: 0.0000107 | save:1 
+2026-10-24 23:17:10,679 INFO: Epoch 110 | Train Loss: 0.0000100 | Val Loss: 0.0000107 | save:1 
+2026-10-24 23:17:15,227 INFO: Epoch 111 | Train Loss: 0.0000100 | Val Loss: 0.0000109 | save:0 
+2026-10-24 23:17:19,630 INFO: Epoch 112 | Train Loss: 0.0000100 | Val Loss: 0.0000108 | save:0 
+2026-10-24 23:17:24,130 INFO: Epoch 113 | Train Loss: 0.0000100 | Val Loss: 0.0000110 | save:0 
+2026-10-24 23:17:28,740 INFO: Epoch 114 | Train Loss: 0.0000100 | Val Loss: 0.0000109 | save:0 
+2026-10-24 23:17:33,196 INFO: Epoch 115 | Train Loss: 0.0000099 | Val Loss: 0.0000111 | save:0 
+2026-10-24 23:17:37,599 INFO: Epoch 116 | Train Loss: 0.0000099 | Val Loss: 0.0000111 | save:0 
+2026-10-24 23:17:42,095 INFO: Epoch 117 | Train Loss: 0.0000099 | Val Loss: 0.0000109 | save:0 
+2026-10-24 23:17:46,714 INFO: Epoch 118 | Train Loss: 0.0000099 | Val Loss: 0.0000109 | save:0 
+2026-10-24 23:17:51,135 INFO: Epoch 119 | Train Loss: 0.0000099 | Val Loss: 0.0000110 | save:0 
+2026-10-24 23:17:55,636 INFO: Epoch 120 | Train Loss: 0.0000099 | Val Loss: 0.0000112 | save:0 
+2026-10-24 23:18:00,170 INFO: Epoch 121 | Train Loss: 0.0000099 | Val Loss: 0.0000112 | save:0 
+2026-10-24 23:18:04,793 INFO: Epoch 122 | Train Loss: 0.0000099 | Val Loss: 0.0000114 | save:0 
+2026-10-24 23:18:09,181 INFO: Epoch 123 | Train Loss: 0.0000099 | Val Loss: 0.0000114 | save:0 
+2026-10-24 23:18:13,553 INFO: Epoch 124 | Train Loss: 0.0000099 | Val Loss: 0.0000114 | save:0 
+2026-10-24 23:18:18,003 INFO: Epoch 125 | Train Loss: 0.0000098 | Val Loss: 0.0000115 | save:0 
+2026-10-24 23:18:22,740 INFO: Epoch 126 | Train Loss: 0.0000098 | Val Loss: 0.0000119 | save:0 
+2026-10-24 23:18:27,455 INFO: Epoch 127 | Train Loss: 0.0000099 | Val Loss: 0.0000123 | save:0 
+2026-10-24 23:18:31,859 INFO: Epoch 128 | Train Loss: 0.0000099 | Val Loss: 0.0000126 | save:0 
+2026-10-24 23:18:36,286 INFO: Epoch 129 | Train Loss: 0.0000099 | Val Loss: 0.0000125 | save:0 
+2026-10-24 23:18:40,841 INFO: Epoch 130 | Train Loss: 0.0000099 | Val Loss: 0.0000126 | save:0 
+2026-10-24 23:18:45,244 INFO: Epoch 131 | Train Loss: 0.0000099 | Val Loss: 0.0000122 | save:0 
+2026-10-24 23:18:49,985 INFO: Epoch 132 | Train Loss: 0.0000099 | Val Loss: 0.0000121 | save:0 
+2026-10-24 23:18:55,419 INFO: Epoch 133 | Train Loss: 0.0000099 | Val Loss: 0.0000123 | save:0 
+2026-10-24 23:19:00,597 INFO: Epoch 134 | Train Loss: 0.0000098 | Val Loss: 0.0000122 | save:0 
+2026-10-24 23:19:05,738 INFO: Epoch 135 | Train Loss: 0.0000097 | Val Loss: 0.0000122 | save:0 
+2026-10-24 23:19:10,792 INFO: Epoch 136 | Train Loss: 0.0000097 | Val Loss: 0.0000123 | save:0 
+2026-10-24 23:19:15,952 INFO: Epoch 137 | Train Loss: 0.0000097 | Val Loss: 0.0000123 | save:0 
+2026-10-24 23:19:21,082 INFO: Epoch 138 | Train Loss: 0.0000097 | Val Loss: 0.0000124 | save:0 
+2026-10-24 23:19:26,122 INFO: Epoch 139 | Train Loss: 0.0000097 | Val Loss: 0.0000123 | save:0 
+2026-10-24 23:19:31,179 INFO: Epoch 140 | Train Loss: 0.0000097 | Val Loss: 0.0000123 | save:0 
+2026-10-24 23:19:36,367 INFO: Epoch 141 | Train Loss: 0.0000097 | Val Loss: 0.0000121 | save:0 
+2026-10-24 23:19:41,431 INFO: Epoch 142 | Train Loss: 0.0000097 | Val Loss: 0.0000121 | save:0 
+2026-10-24 23:19:46,713 INFO: Epoch 143 | Train Loss: 0.0000097 | Val Loss: 0.0000119 | save:0 
+2026-10-24 23:19:51,955 INFO: Epoch 144 | Train Loss: 0.0000098 | Val Loss: 0.0000116 | save:0 
+2026-10-24 23:19:57,110 INFO: Epoch 145 | Train Loss: 0.0000098 | Val Loss: 0.0000120 | save:0 
+2026-10-24 23:20:02,155 INFO: Epoch 146 | Train Loss: 0.0000098 | Val Loss: 0.0000115 | save:0 
+2026-10-24 23:20:07,175 INFO: Epoch 147 | Train Loss: 0.0000098 | Val Loss: 0.0000114 | save:0 
+2026-10-24 23:20:12,615 INFO: Epoch 148 | Train Loss: 0.0000098 | Val Loss: 0.0000118 | save:0 
+2026-10-24 23:20:17,738 INFO: Epoch 149 | Train Loss: 0.0000098 | Val Loss: 0.0000111 | save:0 
+2026-10-24 23:20:22,822 INFO: Epoch 150 | Train Loss: 0.0000098 | Val Loss: 0.0000109 | save:0 
+2026-10-24 23:20:27,896 INFO: Epoch 151 | Train Loss: 0.0000099 | Val Loss: 0.0000108 | save:0 
+2026-10-24 23:20:33,452 INFO: Epoch 152 | Train Loss: 0.0000099 | Val Loss: 0.0000109 | save:0 
+2026-10-24 23:20:38,507 INFO: Epoch 153 | Train Loss: 0.0000100 | Val Loss: 0.0000112 | save:0 
+2026-10-24 23:20:43,549 INFO: Epoch 154 | Train Loss: 0.0000100 | Val Loss: 0.0000119 | save:0 
+2026-10-24 23:20:48,687 INFO: Epoch 155 | Train Loss: 0.0000100 | Val Loss: 0.0000115 | save:0 
+2026-10-24 23:20:53,817 INFO: Epoch 156 | Train Loss: 0.0000100 | Val Loss: 0.0000114 | save:0 
+2026-10-24 23:20:58,895 INFO: Epoch 157 | Train Loss: 0.0000100 | Val Loss: 0.0000108 | save:0 
+2026-10-24 23:21:03,976 INFO: Epoch 158 | Train Loss: 0.0000100 | Val Loss: 0.0000108 | save:0 
+2026-10-24 23:21:09,146 INFO: Epoch 159 | Train Loss: 0.0000100 | Val Loss: 0.0000109 | save:0 
+2026-10-24 23:21:14,325 INFO: Epoch 160 | Train Loss: 0.0000100 | Val Loss: 0.0000109 | save:0 
+2026-10-24 23:21:19,368 INFO: Epoch 161 | Train Loss: 0.0000100 | Val Loss: 0.0000111 | save:0 
+2026-10-24 23:21:24,487 INFO: Epoch 162 | Train Loss: 0.0000100 | Val Loss: 0.0000109 | save:0 
+2026-10-24 23:21:29,915 INFO: Epoch 163 | Train Loss: 0.0000100 | Val Loss: 0.0000109 | save:0 
+2026-10-24 23:21:34,998 INFO: Epoch 164 | Train Loss: 0.0000099 | Val Loss: 0.0000108 | save:0 
+2026-10-24 23:21:40,044 INFO: Epoch 165 | Train Loss: 0.0000099 | Val Loss: 0.0000110 | save:0 
+2026-10-24 23:21:45,237 INFO: Epoch 166 | Train Loss: 0.0000099 | Val Loss: 0.0000113 | save:0 
+2026-10-24 23:21:50,346 INFO: Epoch 167 | Train Loss: 0.0000098 | Val Loss: 0.0000118 | save:0 
+2026-10-24 23:21:55,484 INFO: Epoch 168 | Train Loss: 0.0000098 | Val Loss: 0.0000121 | save:0 
+2026-10-24 23:22:00,616 INFO: Epoch 169 | Train Loss: 0.0000098 | Val Loss: 0.0000124 | save:0 
+2026-10-24 23:22:06,022 INFO: Epoch 170 | Train Loss: 0.0000098 | Val Loss: 0.0000128 | save:0 
+2026-10-24 23:22:11,125 INFO: Epoch 171 | Train Loss: 0.0000098 | Val Loss: 0.0000137 | save:0 
+2026-10-24 23:22:16,143 INFO: Epoch 172 | Train Loss: 0.0000098 | Val Loss: 0.0000144 | save:0 
+2026-10-24 23:22:21,322 INFO: Epoch 173 | Train Loss: 0.0000098 | Val Loss: 0.0000154 | save:0 
+2026-10-24 23:22:26,448 INFO: Epoch 174 | Train Loss: 0.0000098 | Val Loss: 0.0000160 | save:0 
+2026-10-24 23:22:31,526 INFO: Epoch 175 | Train Loss: 0.0000098 | Val Loss: 0.0000161 | save:0 
+2026-10-24 23:22:36,693 INFO: Epoch 176 | Train Loss: 0.0000098 | Val Loss: 0.0000169 | save:0 
+2026-10-24 23:22:41,894 INFO: Epoch 177 | Train Loss: 0.0000098 | Val Loss: 0.0000170 | save:0 
+2026-10-24 23:22:46,974 INFO: Epoch 178 | Train Loss: 0.0000098 | Val Loss: 0.0000171 | save:0 
+2026-10-24 23:22:52,046 INFO: Epoch 179 | Train Loss: 0.0000098 | Val Loss: 0.0000178 | save:0 
+2026-10-24 23:22:57,397 INFO: Epoch 180 | Train Loss: 0.0000098 | Val Loss: 0.0000180 | save:0 
+2026-10-24 23:23:02,634 INFO: Epoch 181 | Train Loss: 0.0000099 | Val Loss: 0.0000188 | save:0 
+2026-10-24 23:23:07,705 INFO: Epoch 182 | Train Loss: 0.0000099 | Val Loss: 0.0000171 | save:0 
+2026-10-24 23:23:12,742 INFO: Epoch 183 | Train Loss: 0.0000098 | Val Loss: 0.0000186 | save:0 
+2026-10-24 23:23:17,930 INFO: Epoch 184 | Train Loss: 0.0000099 | Val Loss: 0.0000164 | save:0 
+2026-10-24 23:23:23,164 INFO: Epoch 185 | Train Loss: 0.0000099 | Val Loss: 0.0000164 | save:0 
+2026-10-24 23:23:28,206 INFO: Epoch 186 | Train Loss: 0.0000099 | Val Loss: 0.0000169 | save:0 
+2026-10-24 23:23:33,307 INFO: Epoch 187 | Train Loss: 0.0000099 | Val Loss: 0.0000164 | save:0 
+2026-10-24 23:23:38,756 INFO: Epoch 188 | Train Loss: 0.0000099 | Val Loss: 0.0000139 | save:0 
+2026-10-24 23:23:43,865 INFO: Epoch 189 | Train Loss: 0.0000099 | Val Loss: 0.0000142 | save:0 
+2026-10-24 23:23:48,905 INFO: Epoch 190 | Train Loss: 0.0000099 | Val Loss: 0.0000134 | save:0 
+2026-10-24 23:23:54,200 INFO: Epoch 191 | Train Loss: 0.0000099 | Val Loss: 0.0000128 | save:0 
+2026-10-24 23:23:59,410 INFO: Epoch 192 | Train Loss: 0.0000099 | Val Loss: 0.0000127 | save:0 
+2026-10-24 23:24:04,514 INFO: Epoch 193 | Train Loss: 0.0000099 | Val Loss: 0.0000134 | save:0 
+2026-10-24 23:24:09,891 INFO: Epoch 194 | Train Loss: 0.0000099 | Val Loss: 0.0000136 | save:0 
+2026-10-24 23:24:15,079 INFO: Epoch 195 | Train Loss: 0.0000099 | Val Loss: 0.0000131 | save:0 
+2026-10-24 23:24:20,173 INFO: Epoch 196 | Train Loss: 0.0000099 | Val Loss: 0.0000124 | save:0 
+2026-10-24 23:24:25,220 INFO: Epoch 197 | Train Loss: 0.0000099 | Val Loss: 0.0000117 | save:0 
+2026-10-24 23:24:30,350 INFO: Epoch 198 | Train Loss: 0.0000099 | Val Loss: 0.0000114 | save:0 
+2026-10-24 23:24:35,598 INFO: Epoch 199 | Train Loss: 0.0000098 | Val Loss: 0.0000108 | save:0 
+2026-10-24 23:24:40,705 INFO: Epoch 200 | Train Loss: 0.0000098 | Val Loss: 0.0000108 | save:0 
+2026-10-24 23:24:40,705 INFO: Final model saved to results/modeling/save/KFCNN_M50_M219_K2_layer[51, 12, 40]_Phase[102, 8, 80]_Tanh_202610242308.pt 
+2026-10-24 23:24:40,705 INFO: model train time: 949.578101 s 
+2026-10-24 23:24:40,710 INFO: -------------------load model: results/modeling/save/KFCNN_M50_M219_K2_layer[51, 12, 40]_Phase[102, 8, 80]_Tanh_202610242308.pt--------------------- 
+2026-10-24 23:24:40,848 INFO: KFCNN train NMSE: 
+2026-10-24 23:24:40,848 INFO: NMSE: -37.630 dB 
+2026-10-24 23:24:40,874 INFO: model prediction time: 0.163774 s 
+2026-10-24 23:24:40,874 INFO: COEF number: 91  
+2026-10-24 23:24:40,874 INFO: signal without DPD 
+2026-10-24 23:24:40,875 INFO: NMSE: -19.369 dB 
+2026-10-24 23:24:40,878 INFO: ACPR1_L: -35.764 dBc, ACPR1_U: -29.442 dBc 
+2026-10-24 23:24:40,878 INFO: signal with KFCNN Model: 
+2026-10-24 23:24:40,878 INFO: NMSE: -37.193 dB 
+2026-10-24 23:24:40,880 INFO: ACPR1_L: -35.803 dBc, ACPR1_U: -29.518 dBc 
+2026-10-24 23:28:04,733 INFO: ------signal BW100.0M fs500.0MHz------ 
+2026-10-24 23:28:04,733 INFO: ------------------------DVRNN_M50_K2_term6_layer[51, 12, 8, 102]_Tanh------------------------------- 
+2026-10-24 23:28:04,783 INFO: ------------------------------------------------------------------------------------------------------------------------ 
+2026-10-24 23:28:04,783 INFO: |                    weight name                              |          weight shape          |     number     | 
+2026-10-24 23:28:04,783 INFO: ------------------------------------------------------------------------------------------------------------------------ 
+2026-10-24 23:28:04,783 INFO: | DVR_layers.linear 0.weight                         | torch.Size([12, 51]) | 612        | 
+2026-10-24 23:28:04,783 INFO: | DVR_layers.linear 0.bias                           | torch.Size([12])     | 12         | 
+2026-10-24 23:28:04,783 INFO: | DVR_layers.linear 1.weight                         | torch.Size([8, 12])  | 96         | 
+2026-10-24 23:28:04,783 INFO: | DVR_layers.linear 1.bias                           | torch.Size([8])      | 8          | 
+2026-10-24 23:28:04,783 INFO: | DVR_layers.linear 2.weight                         | torch.Size([102, 8]) | 816        | 
+2026-10-24 23:28:04,783 INFO: | DVR_layers.linear 2.bias                           | torch.Size([102])    | 102        | 
+2026-10-24 23:28:04,783 INFO: | linear.weight                                      | torch.Size([2, 1326]) | 2652       | 
+2026-10-24 23:28:04,783 INFO: ------------------------------------------------------------------------------------------------------------------------ 
+2026-10-24 23:28:04,783 INFO: The total number of parameters: 4298 
+2026-10-24 23:28:04,783 INFO: The parameters of Model DVR_NN: 0.004298M 
+2026-10-24 23:28:04,783 INFO: ------------------------------------------------------------------------------------------------------------------------ 
+2026-10-24 23:28:05,666 INFO: ------------------------Training------------------------------- 
+2026-10-24 23:28:06,413 INFO: Epoch 001 | Train Loss: 0.0058377 | Val Loss: 0.0006636 | save:1 
+2026-10-24 23:28:06,988 INFO: Epoch 002 | Train Loss: 0.0002798 | Val Loss: 0.0001303 | save:1 
+2026-10-24 23:28:07,504 INFO: Epoch 003 | Train Loss: 0.0000985 | Val Loss: 0.0000726 | save:1 
+2026-10-24 23:28:08,000 INFO: Epoch 004 | Train Loss: 0.0000637 | Val Loss: 0.0000546 | save:1 
+2026-10-24 23:28:08,509 INFO: Epoch 005 | Train Loss: 0.0000517 | Val Loss: 0.0000462 | save:1 
+2026-10-24 23:28:09,005 INFO: Epoch 006 | Train Loss: 0.0000453 | Val Loss: 0.0000421 | save:1 
+2026-10-24 23:28:09,487 INFO: Epoch 007 | Train Loss: 0.0000414 | Val Loss: 0.0000392 | save:1 
+2026-10-24 23:28:09,988 INFO: Epoch 008 | Train Loss: 0.0000389 | Val Loss: 0.0000348 | save:1 
+2026-10-24 23:28:10,473 INFO: Epoch 009 | Train Loss: 0.0000353 | Val Loss: 0.0000337 | save:1 
+2026-10-24 23:28:11,029 INFO: Epoch 010 | Train Loss: 0.0000342 | Val Loss: 0.0000329 | save:1 
+2026-10-24 23:28:11,518 INFO: Epoch 011 | Train Loss: 0.0000322 | Val Loss: 0.0000307 | save:1 
+2026-10-24 23:28:12,007 INFO: Epoch 012 | Train Loss: 0.0000310 | Val Loss: 0.0000307 | save:1 
+2026-10-24 23:28:12,500 INFO: Epoch 013 | Train Loss: 0.0000301 | Val Loss: 0.0000300 | save:1 
+2026-10-24 23:28:12,991 INFO: Epoch 014 | Train Loss: 0.0000293 | Val Loss: 0.0000290 | save:1 
+2026-10-24 23:28:13,488 INFO: Epoch 015 | Train Loss: 0.0000286 | Val Loss: 0.0000266 | save:1 
+2026-10-24 23:28:14,096 INFO: Epoch 016 | Train Loss: 0.0000277 | Val Loss: 0.0000276 | save:0 
+2026-10-24 23:28:14,581 INFO: Epoch 017 | Train Loss: 0.0000270 | Val Loss: 0.0000255 | save:1 
+2026-10-24 23:28:15,166 INFO: Epoch 018 | Train Loss: 0.0000258 | Val Loss: 0.0000245 | save:1 
+2026-10-24 23:28:15,670 INFO: Epoch 019 | Train Loss: 0.0000255 | Val Loss: 0.0000265 | save:0 
+2026-10-24 23:28:16,178 INFO: Epoch 020 | Train Loss: 0.0000255 | Val Loss: 0.0000254 | save:0 
+2026-10-24 23:28:16,694 INFO: Epoch 021 | Train Loss: 0.0000245 | Val Loss: 0.0000275 | save:0 
+2026-10-24 23:28:17,178 INFO: Epoch 022 | Train Loss: 0.0000244 | Val Loss: 0.0000228 | save:1 
+2026-10-24 23:28:17,648 INFO: Epoch 023 | Train Loss: 0.0000237 | Val Loss: 0.0000240 | save:0 
+2026-10-24 23:28:18,125 INFO: Epoch 024 | Train Loss: 0.0000231 | Val Loss: 0.0000238 | save:0 
+2026-10-24 23:28:18,596 INFO: Epoch 025 | Train Loss: 0.0000239 | Val Loss: 0.0000240 | save:0 
+2026-10-24 23:28:19,076 INFO: Epoch 026 | Train Loss: 0.0000228 | Val Loss: 0.0000229 | save:0 
+2026-10-24 23:28:19,670 INFO: Epoch 027 | Train Loss: 0.0000223 | Val Loss: 0.0000219 | save:1 
+2026-10-24 23:28:20,158 INFO: Epoch 028 | Train Loss: 0.0000219 | Val Loss: 0.0000232 | save:0 
+2026-10-24 23:28:20,630 INFO: Epoch 029 | Train Loss: 0.0000222 | Val Loss: 0.0000218 | save:1 
+2026-10-24 23:28:21,122 INFO: Epoch 030 | Train Loss: 0.0000218 | Val Loss: 0.0000211 | save:1 
+2026-10-24 23:28:21,596 INFO: Epoch 031 | Train Loss: 0.0000213 | Val Loss: 0.0000213 | save:0 
+2026-10-24 23:28:22,074 INFO: Epoch 032 | Train Loss: 0.0000209 | Val Loss: 0.0000210 | save:1 
+2026-10-24 23:28:22,569 INFO: Epoch 033 | Train Loss: 0.0000203 | Val Loss: 0.0000202 | save:1 
+2026-10-24 23:28:23,066 INFO: Epoch 034 | Train Loss: 0.0000202 | Val Loss: 0.0000208 | save:0 
+2026-10-24 23:28:23,661 INFO: Epoch 035 | Train Loss: 0.0000197 | Val Loss: 0.0000203 | save:0 
+2026-10-24 23:28:24,170 INFO: Epoch 036 | Train Loss: 0.0000199 | Val Loss: 0.0000240 | save:0 
+2026-10-24 23:28:24,678 INFO: Epoch 037 | Train Loss: 0.0000198 | Val Loss: 0.0000238 | save:0 
+2026-10-24 23:28:25,206 INFO: Epoch 038 | Train Loss: 0.0000196 | Val Loss: 0.0000198 | save:1 
+2026-10-24 23:28:25,717 INFO: Epoch 039 | Train Loss: 0.0000193 | Val Loss: 0.0000216 | save:0 
+2026-10-24 23:28:26,224 INFO: Epoch 040 | Train Loss: 0.0000194 | Val Loss: 0.0000197 | save:1 
+2026-10-24 23:28:26,743 INFO: Epoch 041 | Train Loss: 0.0000190 | Val Loss: 0.0000205 | save:0 
+2026-10-24 23:28:27,254 INFO: Epoch 042 | Train Loss: 0.0000182 | Val Loss: 0.0000205 | save:0 
+2026-10-24 23:28:27,835 INFO: Epoch 043 | Train Loss: 0.0000184 | Val Loss: 0.0000218 | save:0 
+2026-10-24 23:28:28,319 INFO: Epoch 044 | Train Loss: 0.0000188 | Val Loss: 0.0000175 | save:1 
+2026-10-24 23:28:28,809 INFO: Epoch 045 | Train Loss: 0.0000178 | Val Loss: 0.0000183 | save:0 
+2026-10-24 23:28:29,297 INFO: Epoch 046 | Train Loss: 0.0000172 | Val Loss: 0.0000185 | save:0 
+2026-10-24 23:28:29,791 INFO: Epoch 047 | Train Loss: 0.0000177 | Val Loss: 0.0000186 | save:0 
+2026-10-24 23:28:30,820 INFO: Epoch 048 | Train Loss: 0.0000172 | Val Loss: 0.0000191 | save:0 
+2026-10-24 23:28:31,343 INFO: Epoch 049 | Train Loss: 0.0000175 | Val Loss: 0.0000178 | save:0 
+2026-10-24 23:28:31,826 INFO: Epoch 050 | Train Loss: 0.0000178 | Val Loss: 0.0000189 | save:0 
+2026-10-24 23:28:32,309 INFO: Epoch 051 | Train Loss: 0.0000176 | Val Loss: 0.0000192 | save:0 
+2026-10-24 23:28:32,875 INFO: Epoch 052 | Train Loss: 0.0000169 | Val Loss: 0.0000189 | save:0 
+2026-10-24 23:28:33,385 INFO: Epoch 053 | Train Loss: 0.0000171 | Val Loss: 0.0000178 | save:0 
+2026-10-24 23:28:33,872 INFO: Epoch 054 | Train Loss: 0.0000166 | Val Loss: 0.0000188 | save:0 
+2026-10-24 23:28:34,365 INFO: Epoch 055 | Train Loss: 0.0000170 | Val Loss: 0.0000166 | save:1 
+2026-10-24 23:28:34,967 INFO: Epoch 056 | Train Loss: 0.0000161 | Val Loss: 0.0000178 | save:0 
+2026-10-24 23:28:35,453 INFO: Epoch 057 | Train Loss: 0.0000160 | Val Loss: 0.0000184 | save:0 
+2026-10-24 23:28:35,959 INFO: Epoch 058 | Train Loss: 0.0000162 | Val Loss: 0.0000166 | save:0 
+2026-10-24 23:28:36,452 INFO: Epoch 059 | Train Loss: 0.0000156 | Val Loss: 0.0000176 | save:0 
+2026-10-24 23:28:36,934 INFO: Epoch 060 | Train Loss: 0.0000161 | Val Loss: 0.0000166 | save:1 
+2026-10-24 23:28:37,410 INFO: Epoch 061 | Train Loss: 0.0000158 | Val Loss: 0.0000177 | save:0 
+2026-10-24 23:28:37,903 INFO: Epoch 062 | Train Loss: 0.0000157 | Val Loss: 0.0000169 | save:0 
+2026-10-24 23:28:38,396 INFO: Epoch 063 | Train Loss: 0.0000153 | Val Loss: 0.0000165 | save:1 
+2026-10-24 23:28:38,889 INFO: Epoch 064 | Train Loss: 0.0000155 | Val Loss: 0.0000155 | save:1 
+2026-10-24 23:28:39,466 INFO: Epoch 065 | Train Loss: 0.0000152 | Val Loss: 0.0000190 | save:0 
+2026-10-24 23:28:39,948 INFO: Epoch 066 | Train Loss: 0.0000158 | Val Loss: 0.0000179 | save:0 
+2026-10-24 23:28:40,425 INFO: Epoch 067 | Train Loss: 0.0000154 | Val Loss: 0.0000168 | save:0 
+2026-10-24 23:28:40,910 INFO: Epoch 068 | Train Loss: 0.0000155 | Val Loss: 0.0000161 | save:0 
+2026-10-24 23:28:41,391 INFO: Epoch 069 | Train Loss: 0.0000146 | Val Loss: 0.0000160 | save:0 
+2026-10-24 23:28:41,889 INFO: Epoch 070 | Train Loss: 0.0000150 | Val Loss: 0.0000206 | save:0 
+2026-10-24 23:28:42,378 INFO: Epoch 071 | Train Loss: 0.0000157 | Val Loss: 0.0000178 | save:0 
+2026-10-24 23:28:42,889 INFO: Epoch 072 | Train Loss: 0.0000152 | Val Loss: 0.0000158 | save:0 
+2026-10-24 23:28:43,469 INFO: Epoch 073 | Train Loss: 0.0000150 | Val Loss: 0.0000153 | save:1 
+2026-10-24 23:28:43,978 INFO: Epoch 074 | Train Loss: 0.0000145 | Val Loss: 0.0000161 | save:0 
+2026-10-24 23:28:44,477 INFO: Epoch 075 | Train Loss: 0.0000141 | Val Loss: 0.0000160 | save:0 
+2026-10-24 23:28:44,985 INFO: Epoch 076 | Train Loss: 0.0000141 | Val Loss: 0.0000151 | save:1 
+2026-10-24 23:28:45,525 INFO: Epoch 077 | Train Loss: 0.0000143 | Val Loss: 0.0000165 | save:0 
+2026-10-24 23:28:46,032 INFO: Epoch 078 | Train Loss: 0.0000143 | Val Loss: 0.0000157 | save:0 
+2026-10-24 23:28:46,555 INFO: Epoch 079 | Train Loss: 0.0000149 | Val Loss: 0.0000171 | save:0 
+2026-10-24 23:28:47,051 INFO: Epoch 080 | Train Loss: 0.0000140 | Val Loss: 0.0000151 | save:1 
+2026-10-24 23:28:47,609 INFO: Epoch 081 | Train Loss: 0.0000139 | Val Loss: 0.0000156 | save:0 
+2026-10-24 23:28:48,092 INFO: Epoch 082 | Train Loss: 0.0000138 | Val Loss: 0.0000151 | save:0 
+2026-10-24 23:28:48,581 INFO: Epoch 083 | Train Loss: 0.0000140 | Val Loss: 0.0000151 | save:0 
+2026-10-24 23:28:49,062 INFO: Epoch 084 | Train Loss: 0.0000140 | Val Loss: 0.0000165 | save:0 
+2026-10-24 23:28:49,550 INFO: Epoch 085 | Train Loss: 0.0000134 | Val Loss: 0.0000186 | save:0 
+2026-10-24 23:28:50,123 INFO: Epoch 086 | Train Loss: 0.0000137 | Val Loss: 0.0000164 | save:0 
+2026-10-24 23:28:50,603 INFO: Epoch 087 | Train Loss: 0.0000136 | Val Loss: 0.0000159 | save:0 
+2026-10-24 23:28:51,078 INFO: Epoch 088 | Train Loss: 0.0000140 | Val Loss: 0.0000166 | save:0 
+2026-10-24 23:28:51,569 INFO: Epoch 089 | Train Loss: 0.0000135 | Val Loss: 0.0000153 | save:0 
+2026-10-24 23:28:52,130 INFO: Epoch 090 | Train Loss: 0.0000131 | Val Loss: 0.0000151 | save:0 
+2026-10-24 23:28:52,604 INFO: Epoch 091 | Train Loss: 0.0000127 | Val Loss: 0.0000151 | save:0 
+2026-10-24 23:28:53,073 INFO: Epoch 092 | Train Loss: 0.0000127 | Val Loss: 0.0000154 | save:0 
+2026-10-24 23:28:53,542 INFO: Epoch 093 | Train Loss: 0.0000129 | Val Loss: 0.0000154 | save:0 
+2026-10-24 23:28:54,094 INFO: Epoch 094 | Train Loss: 0.0000132 | Val Loss: 0.0000163 | save:0 
+2026-10-24 23:28:54,565 INFO: Epoch 095 | Train Loss: 0.0000132 | Val Loss: 0.0000143 | save:1 
+2026-10-24 23:28:55,070 INFO: Epoch 096 | Train Loss: 0.0000136 | Val Loss: 0.0000173 | save:0 
+2026-10-24 23:28:55,564 INFO: Epoch 097 | Train Loss: 0.0000128 | Val Loss: 0.0000162 | save:0 
+2026-10-24 23:28:56,055 INFO: Epoch 098 | Train Loss: 0.0000131 | Val Loss: 0.0000151 | save:0 
+2026-10-24 23:28:56,614 INFO: Epoch 099 | Train Loss: 0.0000136 | Val Loss: 0.0000176 | save:0 
+2026-10-24 23:28:57,087 INFO: Epoch 100 | Train Loss: 0.0000128 | Val Loss: 0.0000148 | save:0 
+2026-10-24 23:28:57,561 INFO: Epoch 101 | Train Loss: 0.0000128 | Val Loss: 0.0000139 | save:1 
+2026-10-24 23:28:58,026 INFO: Epoch 102 | Train Loss: 0.0000131 | Val Loss: 0.0000150 | save:0 
+2026-10-24 23:28:58,574 INFO: Epoch 103 | Train Loss: 0.0000126 | Val Loss: 0.0000151 | save:0 
+2026-10-24 23:28:59,057 INFO: Epoch 104 | Train Loss: 0.0000124 | Val Loss: 0.0000164 | save:0 
+2026-10-24 23:28:59,537 INFO: Epoch 105 | Train Loss: 0.0000132 | Val Loss: 0.0000137 | save:1 
+2026-10-24 23:29:00,026 INFO: Epoch 106 | Train Loss: 0.0000124 | Val Loss: 0.0000145 | save:0 
+2026-10-24 23:29:00,614 INFO: Epoch 107 | Train Loss: 0.0000119 | Val Loss: 0.0000162 | save:0 
+2026-10-24 23:29:01,109 INFO: Epoch 108 | Train Loss: 0.0000124 | Val Loss: 0.0000155 | save:0 
+2026-10-24 23:29:01,599 INFO: Epoch 109 | Train Loss: 0.0000119 | Val Loss: 0.0000169 | save:0 
+2026-10-24 23:29:02,101 INFO: Epoch 110 | Train Loss: 0.0000121 | Val Loss: 0.0000142 | save:0 
+2026-10-24 23:29:02,677 INFO: Epoch 111 | Train Loss: 0.0000120 | Val Loss: 0.0000154 | save:0 
+2026-10-24 23:29:03,178 INFO: Epoch 112 | Train Loss: 0.0000119 | Val Loss: 0.0000168 | save:0 
+2026-10-24 23:29:03,674 INFO: Epoch 113 | Train Loss: 0.0000124 | Val Loss: 0.0000145 | save:0 
+2026-10-24 23:29:04,166 INFO: Epoch 114 | Train Loss: 0.0000121 | Val Loss: 0.0000147 | save:0 
+2026-10-24 23:29:04,678 INFO: Epoch 115 | Train Loss: 0.0000118 | Val Loss: 0.0000150 | save:0 
+2026-10-24 23:29:05,156 INFO: Epoch 116 | Train Loss: 0.0000122 | Val Loss: 0.0000177 | save:0 
+2026-10-24 23:29:05,645 INFO: Epoch 117 | Train Loss: 0.0000122 | Val Loss: 0.0000176 | save:0 
+2026-10-24 23:29:06,127 INFO: Epoch 118 | Train Loss: 0.0000119 | Val Loss: 0.0000148 | save:0 
+2026-10-24 23:29:06,602 INFO: Epoch 119 | Train Loss: 0.0000120 | Val Loss: 0.0000138 | save:0 
+2026-10-24 23:29:07,294 INFO: Epoch 120 | Train Loss: 0.0000120 | Val Loss: 0.0000138 | save:0 
+2026-10-24 23:29:07,785 INFO: Epoch 121 | Train Loss: 0.0000115 | Val Loss: 0.0000152 | save:0 
+2026-10-24 23:29:08,271 INFO: Epoch 122 | Train Loss: 0.0000120 | Val Loss: 0.0000149 | save:0 
+2026-10-24 23:29:19,570 INFO: ------signal BW100.0M fs500.0MHz------ 
+2026-10-24 23:29:19,570 INFO: ------------------------DVRNN_M50_K2_term6_layer[51, 12, 8, 102]_Tanh------------------------------- 
+2026-10-24 23:29:19,619 INFO: ------------------------------------------------------------------------------------------------------------------------ 
+2026-10-24 23:29:19,619 INFO: |                    weight name                              |          weight shape          |     number     | 
+2026-10-24 23:29:19,619 INFO: ------------------------------------------------------------------------------------------------------------------------ 
+2026-10-24 23:29:19,619 INFO: | DVR_layers.linear 0.weight                         | torch.Size([12, 51]) | 612        | 
+2026-10-24 23:29:19,619 INFO: | DVR_layers.linear 0.bias                           | torch.Size([12])     | 12         | 
+2026-10-24 23:29:19,619 INFO: | DVR_layers.linear 1.weight                         | torch.Size([8, 12])  | 96         | 
+2026-10-24 23:29:19,619 INFO: | DVR_layers.linear 1.bias                           | torch.Size([8])      | 8          | 
+2026-10-24 23:29:19,619 INFO: | DVR_layers.linear 2.weight                         | torch.Size([102, 8]) | 816        | 
+2026-10-24 23:29:19,619 INFO: | DVR_layers.linear 2.bias                           | torch.Size([102])    | 102        | 
+2026-10-24 23:29:19,619 INFO: | linear.weight                                      | torch.Size([2, 1326]) | 2652       | 
+2026-10-24 23:29:19,619 INFO: ------------------------------------------------------------------------------------------------------------------------ 
+2026-10-24 23:29:19,620 INFO: The total number of parameters: 4298 
+2026-10-24 23:29:19,620 INFO: The parameters of Model DVR_NN: 0.004298M 
+2026-10-24 23:29:19,620 INFO: ------------------------------------------------------------------------------------------------------------------------ 
+2026-10-24 23:29:20,521 INFO: ------------------------Training------------------------------- 
+2026-10-24 23:30:47,974 INFO: Epoch 001 | Train Loss: 0.0000171 | Val Loss: 0.0000154 | save:1 
+2026-10-24 23:32:12,149 INFO: Epoch 002 | Train Loss: 0.0000130 | Val Loss: 0.0000144 | save:1 
+2026-10-24 23:33:38,140 INFO: Epoch 003 | Train Loss: 0.0000118 | Val Loss: 0.0000124 | save:1 
+2026-10-24 23:35:06,038 INFO: Epoch 004 | Train Loss: 0.0000112 | Val Loss: 0.0000192 | save:0 
+2026-10-24 23:36:31,446 INFO: Epoch 005 | Train Loss: 0.0000109 | Val Loss: 0.0000121 | save:1 
+2026-10-24 23:37:56,599 INFO: Epoch 006 | Train Loss: 0.0000105 | Val Loss: 0.0000341 | save:0 
+2026-10-24 23:39:21,559 INFO: Epoch 007 | Train Loss: 0.0000103 | Val Loss: 0.0000194 | save:0 
+2026-10-24 23:40:49,076 INFO: Epoch 008 | Train Loss: 0.0000102 | Val Loss: 0.0000202 | save:0 
+2026-10-24 23:42:12,958 INFO: Epoch 009 | Train Loss: 0.0000099 | Val Loss: 0.0000253 | save:0 
+2026-10-24 23:43:37,316 INFO: Epoch 010 | Train Loss: 0.0000097 | Val Loss: 0.0000165 | save:0 
+2026-10-24 23:45:02,015 INFO: Epoch 011 | Train Loss: 0.0000094 | Val Loss: 0.0000109 | save:1 
+2026-10-24 23:46:30,740 INFO: Epoch 012 | Train Loss: 0.0000094 | Val Loss: 0.0000293 | save:0 
+2026-10-24 23:47:54,997 INFO: Epoch 013 | Train Loss: 0.0000093 | Val Loss: 0.0000106 | save:1 
+2026-10-24 23:49:21,523 INFO: Epoch 014 | Train Loss: 0.0000091 | Val Loss: 0.0000113 | save:0 
+2026-10-24 23:50:44,609 INFO: Epoch 015 | Train Loss: 0.0000089 | Val Loss: 0.0000135 | save:0 
+2026-10-24 23:52:09,086 INFO: Epoch 016 | Train Loss: 0.0000089 | Val Loss: 0.0000105 | save:1 
+2026-10-24 23:53:35,502 INFO: Epoch 017 | Train Loss: 0.0000088 | Val Loss: 0.0000104 | save:1 
+2026-10-24 23:55:00,475 INFO: Epoch 018 | Train Loss: 0.0000089 | Val Loss: 0.0000109 | save:0 
+2026-10-24 23:56:25,880 INFO: Epoch 019 | Train Loss: 0.0000087 | Val Loss: 0.0000138 | save:0 
+2026-10-24 23:57:51,513 INFO: Epoch 020 | Train Loss: 0.0000087 | Val Loss: 0.0000143 | save:0 
+2026-10-24 23:59:15,599 INFO: Epoch 021 | Train Loss: 0.0000086 | Val Loss: 0.0000175 | save:0 
+2026-10-25 00:00:40,220 INFO: Epoch 022 | Train Loss: 0.0000085 | Val Loss: 0.0000127 | save:0 
+2026-10-25 00:02:04,261 INFO: Epoch 023 | Train Loss: 0.0000084 | Val Loss: 0.0000102 | save:1 
+2026-10-25 00:03:30,534 INFO: Epoch 024 | Train Loss: 0.0000084 | Val Loss: 0.0000128 | save:0 
+2026-10-25 00:04:53,169 INFO: Epoch 025 | Train Loss: 0.0000084 | Val Loss: 0.0000132 | save:0 
+2026-10-25 00:06:17,569 INFO: Epoch 026 | Train Loss: 0.0000083 | Val Loss: 0.0000101 | save:1 
+2026-10-25 00:07:43,355 INFO: Epoch 027 | Train Loss: 0.0000083 | Val Loss: 0.0000108 | save:0 
+2026-10-25 00:09:07,729 INFO: Epoch 028 | Train Loss: 0.0000082 | Val Loss: 0.0000148 | save:0 
+2026-10-25 00:10:33,067 INFO: Epoch 029 | Train Loss: 0.0000082 | Val Loss: 0.0000098 | save:1 
+2026-10-25 00:11:57,839 INFO: Epoch 030 | Train Loss: 0.0000081 | Val Loss: 0.0000100 | save:0 
+2026-10-25 00:13:21,541 INFO: Epoch 031 | Train Loss: 0.0000080 | Val Loss: 0.0000096 | save:1 
+2026-10-25 00:14:47,696 INFO: Epoch 032 | Train Loss: 0.0000079 | Val Loss: 0.0000097 | save:0 
+2026-10-25 00:16:11,266 INFO: Epoch 033 | Train Loss: 0.0000081 | Val Loss: 0.0000181 | save:0 
+2026-10-25 00:17:36,478 INFO: Epoch 034 | Train Loss: 0.0000081 | Val Loss: 0.0000142 | save:0 
+2026-10-25 00:19:01,475 INFO: Epoch 035 | Train Loss: 0.0000079 | Val Loss: 0.0000124 | save:0 
+2026-10-25 00:20:26,807 INFO: Epoch 036 | Train Loss: 0.0000078 | Val Loss: 0.0000096 | save:0 
+2026-10-25 00:21:50,840 INFO: Epoch 037 | Train Loss: 0.0000079 | Val Loss: 0.0000108 | save:0 
+2026-10-25 00:23:15,086 INFO: Epoch 038 | Train Loss: 0.0000079 | Val Loss: 0.0000096 | save:0 
+2026-10-25 00:24:38,699 INFO: Epoch 039 | Train Loss: 0.0000079 | Val Loss: 0.0000105 | save:0 
+2026-10-25 00:26:02,073 INFO: Epoch 040 | Train Loss: 0.0000079 | Val Loss: 0.0000098 | save:0 
+2026-10-25 00:27:25,962 INFO: Epoch 041 | Train Loss: 0.0000078 | Val Loss: 0.0000095 | save:1 
+2026-10-25 00:28:53,115 INFO: Epoch 042 | Train Loss: 0.0000078 | Val Loss: 0.0000102 | save:0 
+2026-10-25 00:30:23,118 INFO: Epoch 043 | Train Loss: 0.0000077 | Val Loss: 0.0000093 | save:1 
+2026-10-25 00:31:49,927 INFO: Epoch 044 | Train Loss: 0.0000077 | Val Loss: 0.0000113 | save:0 
+2026-10-25 00:33:14,232 INFO: Epoch 045 | Train Loss: 0.0000077 | Val Loss: 0.0000129 | save:0 
+2026-10-25 00:34:40,472 INFO: Epoch 046 | Train Loss: 0.0000076 | Val Loss: 0.0000116 | save:0 
+2026-10-25 00:36:05,082 INFO: Epoch 047 | Train Loss: 0.0000075 | Val Loss: 0.0000111 | save:0 
+2026-10-25 00:37:31,523 INFO: Epoch 048 | Train Loss: 0.0000077 | Val Loss: 0.0000101 | save:0 
+2026-10-25 00:38:55,723 INFO: Epoch 049 | Train Loss: 0.0000077 | Val Loss: 0.0000107 | save:0 
+2026-10-25 00:40:20,055 INFO: Epoch 050 | Train Loss: 0.0000077 | Val Loss: 0.0000192 | save:0 
+2026-10-25 00:41:45,885 INFO: Epoch 051 | Train Loss: 0.0000077 | Val Loss: 0.0000104 | save:0 
+2026-10-25 00:43:09,682 INFO: Epoch 052 | Train Loss: 0.0000076 | Val Loss: 0.0000113 | save:0 
+2026-10-25 00:44:33,630 INFO: Epoch 053 | Train Loss: 0.0000076 | Val Loss: 0.0000109 | save:0 
+2026-10-25 00:46:01,264 INFO: Epoch 054 | Train Loss: 0.0000075 | Val Loss: 0.0000139 | save:0 
+2026-10-25 00:47:25,466 INFO: Epoch 055 | Train Loss: 0.0000075 | Val Loss: 0.0000097 | save:0 
+2026-10-25 00:48:50,071 INFO: Epoch 056 | Train Loss: 0.0000074 | Val Loss: 0.0000135 | save:0 
+2026-10-25 00:50:15,191 INFO: Epoch 057 | Train Loss: 0.0000074 | Val Loss: 0.0000102 | save:0 
+2026-10-25 00:51:38,308 INFO: Epoch 058 | Train Loss: 0.0000076 | Val Loss: 0.0000150 | save:0 
+2026-10-25 00:53:03,268 INFO: Epoch 059 | Train Loss: 0.0000077 | Val Loss: 0.0000093 | save:1 
+2026-10-25 00:54:26,956 INFO: Epoch 060 | Train Loss: 0.0000075 | Val Loss: 0.0000198 | save:0 
+2026-10-25 00:55:52,775 INFO: Epoch 061 | Train Loss: 0.0000075 | Val Loss: 0.0000096 | save:0 
+2026-10-25 00:57:17,109 INFO: Epoch 062 | Train Loss: 0.0000074 | Val Loss: 0.0000095 | save:0 
+2026-10-25 00:58:40,741 INFO: Epoch 063 | Train Loss: 0.0000075 | Val Loss: 0.0000091 | save:1 
+2026-10-25 01:00:04,763 INFO: Epoch 064 | Train Loss: 0.0000074 | Val Loss: 0.0000094 | save:0 
+2026-10-25 01:01:27,900 INFO: Epoch 065 | Train Loss: 0.0000073 | Val Loss: 0.0000089 | save:1 
+2026-10-25 01:02:54,850 INFO: Epoch 066 | Train Loss: 0.0000073 | Val Loss: 0.0000100 | save:0 
+2026-10-25 01:04:18,625 INFO: Epoch 067 | Train Loss: 0.0000074 | Val Loss: 0.0000139 | save:0 
+2026-10-25 01:05:42,656 INFO: Epoch 068 | Train Loss: 0.0000074 | Val Loss: 0.0000105 | save:0 
+2026-10-25 01:07:08,086 INFO: Epoch 069 | Train Loss: 0.0000074 | Val Loss: 0.0000154 | save:0 
+2026-10-25 01:08:31,795 INFO: Epoch 070 | Train Loss: 0.0000074 | Val Loss: 0.0000092 | save:0 
+2026-10-25 01:09:55,975 INFO: Epoch 071 | Train Loss: 0.0000073 | Val Loss: 0.0000098 | save:0 
+2026-10-25 01:11:25,655 INFO: Epoch 072 | Train Loss: 0.0000074 | Val Loss: 0.0000099 | save:0 
+2026-10-25 01:12:50,192 INFO: Epoch 073 | Train Loss: 0.0000073 | Val Loss: 0.0000115 | save:0 
+2026-10-25 01:14:15,131 INFO: Epoch 074 | Train Loss: 0.0000074 | Val Loss: 0.0000105 | save:0 
+2026-10-25 01:15:42,282 INFO: Epoch 075 | Train Loss: 0.0000073 | Val Loss: 0.0000124 | save:0 
+2026-10-25 01:17:10,778 INFO: Epoch 076 | Train Loss: 0.0000073 | Val Loss: 0.0000090 | save:0 
+2026-10-25 01:18:35,788 INFO: Epoch 077 | Train Loss: 0.0000072 | Val Loss: 0.0000094 | save:0 
+2026-10-25 01:20:00,020 INFO: Epoch 078 | Train Loss: 0.0000072 | Val Loss: 0.0000094 | save:0 
+2026-10-25 01:21:23,821 INFO: Epoch 079 | Train Loss: 0.0000072 | Val Loss: 0.0000096 | save:0 
+2026-10-25 01:22:53,378 INFO: Epoch 080 | Train Loss: 0.0000072 | Val Loss: 0.0000094 | save:0 
+2026-10-25 01:24:18,705 INFO: Epoch 081 | Train Loss: 0.0000072 | Val Loss: 0.0000091 | save:0 
+2026-10-25 01:25:44,502 INFO: Epoch 082 | Train Loss: 0.0000073 | Val Loss: 0.0000121 | save:0 
+2026-10-25 01:27:10,672 INFO: Epoch 083 | Train Loss: 0.0000074 | Val Loss: 0.0000135 | save:0 
+2026-10-25 01:28:35,402 INFO: Epoch 084 | Train Loss: 0.0000074 | Val Loss: 0.0000108 | save:0 
+2026-10-25 01:29:59,266 INFO: Epoch 085 | Train Loss: 0.0000074 | Val Loss: 0.0000102 | save:0 
+2026-10-25 01:31:24,368 INFO: Epoch 086 | Train Loss: 0.0000072 | Val Loss: 0.0000129 | save:0 
+2026-10-25 01:32:51,232 INFO: Epoch 087 | Train Loss: 0.0000072 | Val Loss: 0.0000113 | save:0 
+2026-10-25 01:34:15,298 INFO: Epoch 088 | Train Loss: 0.0000072 | Val Loss: 0.0000089 | save:1 
+2026-10-25 01:35:38,974 INFO: Epoch 089 | Train Loss: 0.0000072 | Val Loss: 0.0000089 | save:0 
+2026-10-25 01:37:05,508 INFO: Epoch 090 | Train Loss: 0.0000072 | Val Loss: 0.0000088 | save:1 
+2026-10-25 01:38:30,857 INFO: Epoch 091 | Train Loss: 0.0000071 | Val Loss: 0.0000100 | save:0 
+2026-10-25 01:39:54,121 INFO: Epoch 092 | Train Loss: 0.0000072 | Val Loss: 0.0000092 | save:0 
+2026-10-25 01:41:18,456 INFO: Epoch 093 | Train Loss: 0.0000073 | Val Loss: 0.0000113 | save:0 
+2026-10-25 01:42:42,889 INFO: Epoch 094 | Train Loss: 0.0000072 | Val Loss: 0.0000103 | save:0 
+2026-10-25 01:44:06,739 INFO: Epoch 095 | Train Loss: 0.0000071 | Val Loss: 0.0000124 | save:0 
+2026-10-25 01:45:32,990 INFO: Epoch 096 | Train Loss: 0.0000072 | Val Loss: 0.0000091 | save:0 
+2026-10-25 01:46:58,603 INFO: Epoch 097 | Train Loss: 0.0000072 | Val Loss: 0.0000127 | save:0 
+2026-10-25 01:48:24,670 INFO: Epoch 098 | Train Loss: 0.0000072 | Val Loss: 0.0000102 | save:0 
+2026-10-25 01:49:48,649 INFO: Epoch 099 | Train Loss: 0.0000071 | Val Loss: 0.0000099 | save:0 
+2026-10-25 01:51:12,449 INFO: Epoch 100 | Train Loss: 0.0000071 | Val Loss: 0.0000102 | save:0 
+2026-10-25 01:52:36,509 INFO: Epoch 101 | Train Loss: 0.0000071 | Val Loss: 0.0000089 | save:0 
+2026-10-25 01:54:02,388 INFO: Epoch 102 | Train Loss: 0.0000071 | Val Loss: 0.0000101 | save:0 
+2026-10-25 01:55:26,224 INFO: Epoch 103 | Train Loss: 0.0000071 | Val Loss: 0.0000126 | save:0 
+2026-10-25 01:56:53,141 INFO: Epoch 104 | Train Loss: 0.0000072 | Val Loss: 0.0000091 | save:0 
+2026-10-25 01:58:16,308 INFO: Epoch 105 | Train Loss: 0.0000072 | Val Loss: 0.0000089 | save:0 
+2026-10-25 01:59:42,053 INFO: Epoch 106 | Train Loss: 0.0000071 | Val Loss: 0.0000190 | save:0 
+2026-10-25 02:01:06,108 INFO: Epoch 107 | Train Loss: 0.0000071 | Val Loss: 0.0000150 | save:0 
+2026-10-25 02:02:30,226 INFO: Epoch 108 | Train Loss: 0.0000071 | Val Loss: 0.0000096 | save:0 
+2026-10-25 02:03:53,746 INFO: Epoch 109 | Train Loss: 0.0000071 | Val Loss: 0.0000230 | save:0 
+2026-10-25 02:05:19,997 INFO: Epoch 110 | Train Loss: 0.0000072 | Val Loss: 0.0000103 | save:0 
+2026-10-25 02:06:43,727 INFO: Epoch 111 | Train Loss: 0.0000072 | Val Loss: 0.0000144 | save:0 
+2026-10-25 02:08:08,147 INFO: Epoch 112 | Train Loss: 0.0000071 | Val Loss: 0.0000096 | save:0 
+2026-10-25 02:09:32,638 INFO: Epoch 113 | Train Loss: 0.0000072 | Val Loss: 0.0000090 | save:0 
+2026-10-25 02:10:58,261 INFO: Epoch 114 | Train Loss: 0.0000070 | Val Loss: 0.0000098 | save:0 
+2026-10-25 02:12:21,630 INFO: Epoch 115 | Train Loss: 0.0000071 | Val Loss: 0.0000093 | save:0 
+2026-10-25 02:13:46,033 INFO: Epoch 116 | Train Loss: 0.0000070 | Val Loss: 0.0000113 | save:0 
+2026-10-25 02:15:10,036 INFO: Epoch 117 | Train Loss: 0.0000070 | Val Loss: 0.0000092 | save:0 
+2026-10-25 02:16:36,501 INFO: Epoch 118 | Train Loss: 0.0000070 | Val Loss: 0.0000094 | save:0 
+2026-10-25 02:18:01,829 INFO: Epoch 119 | Train Loss: 0.0000072 | Val Loss: 0.0000215 | save:0 
+2026-10-25 02:19:25,555 INFO: Epoch 120 | Train Loss: 0.0000073 | Val Loss: 0.0000106 | save:0 
+2026-10-25 02:20:49,535 INFO: Epoch 121 | Train Loss: 0.0000071 | Val Loss: 0.0000109 | save:0 
+2026-10-25 02:22:15,244 INFO: Epoch 122 | Train Loss: 0.0000071 | Val Loss: 0.0000091 | save:0 
+2026-10-25 02:23:39,674 INFO: Epoch 123 | Train Loss: 0.0000070 | Val Loss: 0.0000089 | save:0 
+2026-10-25 02:25:03,671 INFO: Epoch 124 | Train Loss: 0.0000070 | Val Loss: 0.0000106 | save:0 
+2026-10-25 02:26:27,590 INFO: Epoch 125 | Train Loss: 0.0000070 | Val Loss: 0.0000123 | save:0 
+2026-10-25 02:27:51,323 INFO: Epoch 126 | Train Loss: 0.0000070 | Val Loss: 0.0000107 | save:0 
+2026-10-25 02:29:15,539 INFO: Epoch 127 | Train Loss: 0.0000070 | Val Loss: 0.0000129 | save:0 
+2026-10-25 02:30:41,514 INFO: Epoch 128 | Train Loss: 0.0000070 | Val Loss: 0.0000099 | save:0 
+2026-10-25 02:32:06,334 INFO: Epoch 129 | Train Loss: 0.0000070 | Val Loss: 0.0000097 | save:0 
+2026-10-25 02:33:32,803 INFO: Epoch 130 | Train Loss: 0.0000070 | Val Loss: 0.0000138 | save:0 
+2026-10-25 02:34:57,446 INFO: Epoch 131 | Train Loss: 0.0000070 | Val Loss: 0.0000092 | save:0 
+2026-10-25 02:36:22,222 INFO: Epoch 132 | Train Loss: 0.0000071 | Val Loss: 0.0000088 | save:0 
+2026-10-25 02:37:49,113 INFO: Epoch 133 | Train Loss: 0.0000070 | Val Loss: 0.0000092 | save:0 
+2026-10-25 02:39:16,972 INFO: Epoch 134 | Train Loss: 0.0000070 | Val Loss: 0.0000089 | save:0 
+2026-10-25 02:40:40,186 INFO: Epoch 135 | Train Loss: 0.0000070 | Val Loss: 0.0000088 | save:0 
+2026-10-25 02:42:03,629 INFO: Epoch 136 | Train Loss: 0.0000069 | Val Loss: 0.0000132 | save:0 
+2026-10-25 02:43:28,724 INFO: Epoch 137 | Train Loss: 0.0000069 | Val Loss: 0.0000095 | save:0 
+2026-10-25 02:44:53,078 INFO: Epoch 138 | Train Loss: 0.0000069 | Val Loss: 0.0000108 | save:0 
+2026-10-25 02:46:16,906 INFO: Epoch 139 | Train Loss: 0.0000070 | Val Loss: 0.0000094 | save:0 
+2026-10-25 02:47:40,397 INFO: Epoch 140 | Train Loss: 0.0000070 | Val Loss: 0.0000125 | save:0 
+2026-10-25 02:49:05,905 INFO: Epoch 141 | Train Loss: 0.0000069 | Val Loss: 0.0000087 | save:1 
+2026-10-25 02:50:31,735 INFO: Epoch 142 | Train Loss: 0.0000070 | Val Loss: 0.0000088 | save:0 
+2026-10-25 02:51:56,711 INFO: Epoch 143 | Train Loss: 0.0000069 | Val Loss: 0.0000089 | save:0 
+2026-10-25 02:53:22,490 INFO: Epoch 144 | Train Loss: 0.0000070 | Val Loss: 0.0000126 | save:0 
+2026-10-25 02:54:47,523 INFO: Epoch 145 | Train Loss: 0.0000070 | Val Loss: 0.0000092 | save:0 
+2026-10-25 02:56:12,634 INFO: Epoch 146 | Train Loss: 0.0000070 | Val Loss: 0.0000110 | save:0 
+2026-10-25 02:57:36,772 INFO: Epoch 147 | Train Loss: 0.0000070 | Val Loss: 0.0000095 | save:0 
+2026-10-25 02:59:00,324 INFO: Epoch 148 | Train Loss: 0.0000069 | Val Loss: 0.0000090 | save:0 
+2026-10-25 03:00:27,517 INFO: Epoch 149 | Train Loss: 0.0000069 | Val Loss: 0.0000143 | save:0 
+2026-10-25 03:01:52,270 INFO: Epoch 150 | Train Loss: 0.0000069 | Val Loss: 0.0000098 | save:0 
+2026-10-25 03:03:21,875 INFO: Epoch 151 | Train Loss: 0.0000070 | Val Loss: 0.0000108 | save:0 
+2026-10-25 03:04:45,846 INFO: Epoch 152 | Train Loss: 0.0000069 | Val Loss: 0.0000087 | save:1 
+2026-10-25 03:06:13,962 INFO: Epoch 153 | Train Loss: 0.0000069 | Val Loss: 0.0000087 | save:0 
+2026-10-25 03:07:37,476 INFO: Epoch 154 | Train Loss: 0.0000070 | Val Loss: 0.0000092 | save:0 
+2026-10-25 03:09:01,663 INFO: Epoch 155 | Train Loss: 0.0000070 | Val Loss: 0.0000144 | save:0 
+2026-10-25 03:10:24,777 INFO: Epoch 156 | Train Loss: 0.0000069 | Val Loss: 0.0000093 | save:0 
+2026-10-25 03:11:48,503 INFO: Epoch 157 | Train Loss: 0.0000069 | Val Loss: 0.0000097 | save:0 
+2026-10-25 03:13:16,391 INFO: Epoch 158 | Train Loss: 0.0000069 | Val Loss: 0.0000108 | save:0 
+2026-10-25 03:14:40,435 INFO: Epoch 159 | Train Loss: 0.0000070 | Val Loss: 0.0000147 | save:0 
+2026-10-25 03:16:06,120 INFO: Epoch 160 | Train Loss: 0.0000071 | Val Loss: 0.0000120 | save:0 
+2026-10-25 03:17:30,255 INFO: Epoch 161 | Train Loss: 0.0000069 | Val Loss: 0.0000105 | save:0 
+2026-10-25 03:18:54,190 INFO: Epoch 162 | Train Loss: 0.0000069 | Val Loss: 0.0000094 | save:0 
+2026-10-25 03:20:17,893 INFO: Epoch 163 | Train Loss: 0.0000069 | Val Loss: 0.0000101 | save:0 
+2026-10-25 03:21:41,184 INFO: Epoch 164 | Train Loss: 0.0000068 | Val Loss: 0.0000091 | save:0 
+2026-10-25 03:23:04,222 INFO: Epoch 165 | Train Loss: 0.0000069 | Val Loss: 0.0000107 | save:0 
+2026-10-25 03:24:28,142 INFO: Epoch 166 | Train Loss: 0.0000068 | Val Loss: 0.0000090 | save:0 
+2026-10-25 03:25:51,942 INFO: Epoch 167 | Train Loss: 0.0000068 | Val Loss: 0.0000098 | save:0 
+2026-10-25 03:27:16,127 INFO: Epoch 168 | Train Loss: 0.0000069 | Val Loss: 0.0000137 | save:0 
+2026-10-25 03:28:43,919 INFO: Epoch 169 | Train Loss: 0.0000068 | Val Loss: 0.0000090 | save:0 
+2026-10-25 03:30:08,057 INFO: Epoch 170 | Train Loss: 0.0000068 | Val Loss: 0.0000088 | save:0 
+2026-10-25 03:31:32,984 INFO: Epoch 171 | Train Loss: 0.0000069 | Val Loss: 0.0000111 | save:0 
+2026-10-25 03:32:58,781 INFO: Epoch 172 | Train Loss: 0.0000068 | Val Loss: 0.0000092 | save:0 
+2026-10-25 03:34:22,796 INFO: Epoch 173 | Train Loss: 0.0000069 | Val Loss: 0.0000088 | save:0 
+2026-10-25 03:35:47,795 INFO: Epoch 174 | Train Loss: 0.0000068 | Val Loss: 0.0000092 | save:0 
+2026-10-25 03:37:12,752 INFO: Epoch 175 | Train Loss: 0.0000068 | Val Loss: 0.0000138 | save:0 
+2026-10-25 03:38:37,760 INFO: Epoch 176 | Train Loss: 0.0000070 | Val Loss: 0.0000128 | save:0 
+2026-10-25 03:40:01,721 INFO: Epoch 177 | Train Loss: 0.0000068 | Val Loss: 0.0000089 | save:0 
+2026-10-25 03:41:26,733 INFO: Epoch 178 | Train Loss: 0.0000069 | Val Loss: 0.0000090 | save:0 
+2026-10-25 03:42:51,527 INFO: Epoch 179 | Train Loss: 0.0000068 | Val Loss: 0.0000089 | save:0 
+2026-10-25 03:44:15,619 INFO: Epoch 180 | Train Loss: 0.0000068 | Val Loss: 0.0000096 | save:0 
+2026-10-25 03:45:39,572 INFO: Epoch 181 | Train Loss: 0.0000069 | Val Loss: 0.0000163 | save:0 
+2026-10-25 03:47:04,090 INFO: Epoch 182 | Train Loss: 0.0000070 | Val Loss: 0.0000088 | save:0 
+2026-10-25 03:48:31,368 INFO: Epoch 183 | Train Loss: 0.0000068 | Val Loss: 0.0000101 | save:0 
+2026-10-25 03:49:55,369 INFO: Epoch 184 | Train Loss: 0.0000068 | Val Loss: 0.0000138 | save:0 
+2026-10-25 03:51:19,377 INFO: Epoch 185 | Train Loss: 0.0000068 | Val Loss: 0.0000180 | save:0 
+2026-10-25 03:52:42,267 INFO: Epoch 186 | Train Loss: 0.0000068 | Val Loss: 0.0000093 | save:0 
+2026-10-25 03:54:07,191 INFO: Epoch 187 | Train Loss: 0.0000068 | Val Loss: 0.0000104 | save:0 
+2026-10-25 03:55:32,705 INFO: Epoch 188 | Train Loss: 0.0000068 | Val Loss: 0.0000094 | save:0 
+2026-10-25 03:56:56,288 INFO: Epoch 189 | Train Loss: 0.0000067 | Val Loss: 0.0000089 | save:0 
+2026-10-25 03:58:21,388 INFO: Epoch 190 | Train Loss: 0.0000067 | Val Loss: 0.0000090 | save:0 
+2026-10-25 03:59:45,112 INFO: Epoch 191 | Train Loss: 0.0000068 | Val Loss: 0.0000091 | save:0 
+2026-10-25 04:01:08,138 INFO: Epoch 192 | Train Loss: 0.0000068 | Val Loss: 0.0000144 | save:0 
+2026-10-25 04:02:32,067 INFO: Epoch 193 | Train Loss: 0.0000068 | Val Loss: 0.0000090 | save:0 
+2026-10-25 04:03:57,002 INFO: Epoch 194 | Train Loss: 0.0000067 | Val Loss: 0.0000100 | save:0 
+2026-10-25 04:05:21,280 INFO: Epoch 195 | Train Loss: 0.0000068 | Val Loss: 0.0000110 | save:0 
+2026-10-25 04:06:44,768 INFO: Epoch 196 | Train Loss: 0.0000068 | Val Loss: 0.0000129 | save:0 
+2026-10-25 04:08:08,982 INFO: Epoch 197 | Train Loss: 0.0000067 | Val Loss: 0.0000110 | save:0 
+2026-10-25 04:09:32,945 INFO: Epoch 198 | Train Loss: 0.0000068 | Val Loss: 0.0000088 | save:0 
+2026-10-25 04:10:56,711 INFO: Epoch 199 | Train Loss: 0.0000068 | Val Loss: 0.0000087 | save:0 
+2026-10-25 04:12:22,863 INFO: Epoch 200 | Train Loss: 0.0000067 | Val Loss: 0.0000093 | save:0 
+2026-10-25 04:13:48,435 INFO: Epoch 201 | Train Loss: 0.0000068 | Val Loss: 0.0000088 | save:0 
+2026-10-25 04:15:12,650 INFO: Epoch 202 | Train Loss: 0.0000067 | Val Loss: 0.0000089 | save:0 
+2026-10-25 04:16:38,551 INFO: Epoch 203 | Train Loss: 0.0000067 | Val Loss: 0.0000123 | save:0 
+2026-10-25 04:18:02,607 INFO: Epoch 204 | Train Loss: 0.0000067 | Val Loss: 0.0000118 | save:0 
+2026-10-25 04:19:26,558 INFO: Epoch 205 | Train Loss: 0.0000068 | Val Loss: 0.0000093 | save:0 
+2026-10-25 04:20:49,463 INFO: Epoch 206 | Train Loss: 0.0000068 | Val Loss: 0.0000091 | save:0 
+2026-10-25 04:22:14,302 INFO: Epoch 207 | Train Loss: 0.0000067 | Val Loss: 0.0000088 | save:0 
+2026-10-25 04:23:41,490 INFO: Epoch 208 | Train Loss: 0.0000067 | Val Loss: 0.0000087 | save:0 
+2026-10-25 04:25:06,387 INFO: Epoch 209 | Train Loss: 0.0000067 | Val Loss: 0.0000093 | save:0 
+2026-10-25 04:26:30,461 INFO: Epoch 210 | Train Loss: 0.0000067 | Val Loss: 0.0000094 | save:0 
+2026-10-25 04:27:54,212 INFO: Epoch 211 | Train Loss: 0.0000067 | Val Loss: 0.0000094 | save:0 
+2026-10-25 04:29:18,219 INFO: Epoch 212 | Train Loss: 0.0000067 | Val Loss: 0.0000092 | save:0 
+2026-10-25 04:30:42,296 INFO: Epoch 213 | Train Loss: 0.0000067 | Val Loss: 0.0000098 | save:0 
+2026-10-25 04:32:06,232 INFO: Epoch 214 | Train Loss: 0.0000067 | Val Loss: 0.0000090 | save:0 
+2026-10-25 04:33:29,523 INFO: Epoch 215 | Train Loss: 0.0000067 | Val Loss: 0.0000089 | save:0 
+2026-10-25 04:34:53,010 INFO: Epoch 216 | Train Loss: 0.0000067 | Val Loss: 0.0000119 | save:0 
+2026-10-25 04:36:16,206 INFO: Epoch 217 | Train Loss: 0.0000067 | Val Loss: 0.0000093 | save:0 
+2026-10-25 04:37:40,359 INFO: Epoch 218 | Train Loss: 0.0000067 | Val Loss: 0.0000088 | save:0 
+2026-10-25 04:39:05,045 INFO: Epoch 219 | Train Loss: 0.0000067 | Val Loss: 0.0000140 | save:0 
+2026-10-25 04:40:30,144 INFO: Epoch 220 | Train Loss: 0.0000067 | Val Loss: 0.0000093 | save:0 
+2026-10-25 04:41:56,083 INFO: Epoch 221 | Train Loss: 0.0000066 | Val Loss: 0.0000091 | save:0 
+2026-10-25 04:43:20,058 INFO: Epoch 222 | Train Loss: 0.0000067 | Val Loss: 0.0000152 | save:0 
+2026-10-25 04:44:44,718 INFO: Epoch 223 | Train Loss: 0.0000067 | Val Loss: 0.0000089 | save:0 
+2026-10-25 04:46:09,768 INFO: Epoch 224 | Train Loss: 0.0000066 | Val Loss: 0.0000107 | save:0 
+2026-10-25 04:47:33,860 INFO: Epoch 225 | Train Loss: 0.0000067 | Val Loss: 0.0000101 | save:0 
+2026-10-25 04:48:59,697 INFO: Epoch 226 | Train Loss: 0.0000067 | Val Loss: 0.0000089 | save:0 
+2026-10-25 04:50:24,021 INFO: Epoch 227 | Train Loss: 0.0000067 | Val Loss: 0.0000100 | save:0 
+2026-10-25 04:51:50,478 INFO: Epoch 228 | Train Loss: 0.0000067 | Val Loss: 0.0000113 | save:0 
+2026-10-25 04:53:15,285 INFO: Epoch 229 | Train Loss: 0.0000067 | Val Loss: 0.0000165 | save:0 
+2026-10-25 04:54:40,815 INFO: Epoch 230 | Train Loss: 0.0000070 | Val Loss: 0.0000103 | save:0 
+2026-10-25 04:56:07,178 INFO: Epoch 231 | Train Loss: 0.0000067 | Val Loss: 0.0000088 | save:0 
+2026-10-25 04:57:32,917 INFO: Epoch 232 | Train Loss: 0.0000066 | Val Loss: 0.0000089 | save:0 
+2026-10-25 04:58:55,396 INFO: Epoch 233 | Train Loss: 0.0000067 | Val Loss: 0.0000094 | save:0 
+2026-10-25 05:00:19,268 INFO: Epoch 234 | Train Loss: 0.0000068 | Val Loss: 0.0000091 | save:0 
+2026-10-25 05:01:43,000 INFO: Epoch 235 | Train Loss: 0.0000067 | Val Loss: 0.0000089 | save:0 
+2026-10-25 05:03:09,192 INFO: Epoch 236 | Train Loss: 0.0000067 | Val Loss: 0.0000089 | save:0 
+2026-10-25 05:04:32,857 INFO: Epoch 237 | Train Loss: 0.0000067 | Val Loss: 0.0000110 | save:0 
+2026-10-25 05:05:56,882 INFO: Epoch 238 | Train Loss: 0.0000066 | Val Loss: 0.0000090 | save:0 
+2026-10-25 05:07:21,126 INFO: Epoch 239 | Train Loss: 0.0000066 | Val Loss: 0.0000089 | save:0 
+2026-10-25 05:08:46,783 INFO: Epoch 240 | Train Loss: 0.0000067 | Val Loss: 0.0000090 | save:0 
+2026-10-25 05:10:10,996 INFO: Epoch 241 | Train Loss: 0.0000066 | Val Loss: 0.0000105 | save:0 
+2026-10-25 05:11:35,193 INFO: Epoch 242 | Train Loss: 0.0000066 | Val Loss: 0.0000090 | save:0 
+2026-10-25 05:12:58,950 INFO: Epoch 243 | Train Loss: 0.0000067 | Val Loss: 0.0000094 | save:0 
+2026-10-25 05:14:23,015 INFO: Epoch 244 | Train Loss: 0.0000067 | Val Loss: 0.0000107 | save:0 
+2026-10-25 05:15:48,990 INFO: Epoch 245 | Train Loss: 0.0000068 | Val Loss: 0.0000092 | save:0 
+2026-10-25 05:17:12,765 INFO: Epoch 246 | Train Loss: 0.0000067 | Val Loss: 0.0000091 | save:0 
+2026-10-25 05:18:39,696 INFO: Epoch 247 | Train Loss: 0.0000067 | Val Loss: 0.0000088 | save:0 
+2026-10-25 05:20:04,490 INFO: Epoch 248 | Train Loss: 0.0000066 | Val Loss: 0.0000091 | save:0 
+2026-10-25 05:21:31,415 INFO: Epoch 249 | Train Loss: 0.0000067 | Val Loss: 0.0000087 | save:1 
+2026-10-25 05:22:55,601 INFO: Epoch 250 | Train Loss: 0.0000066 | Val Loss: 0.0000090 | save:0 
+2026-10-25 05:24:19,547 INFO: Epoch 251 | Train Loss: 0.0000067 | Val Loss: 0.0000087 | save:0 
+2026-10-25 05:25:45,496 INFO: Epoch 252 | Train Loss: 0.0000067 | Val Loss: 0.0000088 | save:0 
+2026-10-25 05:27:10,460 INFO: Epoch 253 | Train Loss: 0.0000067 | Val Loss: 0.0000088 | save:0 
+2026-10-25 05:28:34,282 INFO: Epoch 254 | Train Loss: 0.0000066 | Val Loss: 0.0000093 | save:0 
+2026-10-25 05:29:58,535 INFO: Epoch 255 | Train Loss: 0.0000066 | Val Loss: 0.0000125 | save:0 
+2026-10-25 05:31:24,371 INFO: Epoch 256 | Train Loss: 0.0000067 | Val Loss: 0.0000113 | save:0 
+2026-10-25 05:32:48,275 INFO: Epoch 257 | Train Loss: 0.0000068 | Val Loss: 0.0000089 | save:0 
+2026-10-25 05:34:14,235 INFO: Epoch 258 | Train Loss: 0.0000066 | Val Loss: 0.0000096 | save:0 
+2026-10-25 05:35:37,944 INFO: Epoch 259 | Train Loss: 0.0000067 | Val Loss: 0.0000089 | save:0 
+2026-10-25 05:37:02,086 INFO: Epoch 260 | Train Loss: 0.0000066 | Val Loss: 0.0000089 | save:0 
+2026-10-25 05:38:26,229 INFO: Epoch 261 | Train Loss: 0.0000066 | Val Loss: 0.0000095 | save:0 
+2026-10-25 05:39:50,137 INFO: Epoch 262 | Train Loss: 0.0000066 | Val Loss: 0.0000097 | save:0 
+2026-10-25 05:41:17,648 INFO: Epoch 263 | Train Loss: 0.0000066 | Val Loss: 0.0000093 | save:0 
+2026-10-25 05:42:42,549 INFO: Epoch 264 | Train Loss: 0.0000067 | Val Loss: 0.0000089 | save:0 
+2026-10-25 05:44:07,668 INFO: Epoch 265 | Train Loss: 0.0000066 | Val Loss: 0.0000089 | save:0 
+2026-10-25 05:45:31,665 INFO: Epoch 266 | Train Loss: 0.0000067 | Val Loss: 0.0000117 | save:0 
+2026-10-25 05:46:55,600 INFO: Epoch 267 | Train Loss: 0.0000067 | Val Loss: 0.0000112 | save:0 
+2026-10-25 05:48:21,073 INFO: Epoch 268 | Train Loss: 0.0000066 | Val Loss: 0.0000091 | save:0 
+2026-10-25 05:49:44,483 INFO: Epoch 269 | Train Loss: 0.0000066 | Val Loss: 0.0000089 | save:0 
+2026-10-25 05:51:11,293 INFO: Epoch 270 | Train Loss: 0.0000066 | Val Loss: 0.0000122 | save:0 
+2026-10-25 05:52:35,497 INFO: Epoch 271 | Train Loss: 0.0000067 | Val Loss: 0.0000090 | save:0 
+2026-10-25 05:53:59,550 INFO: Epoch 272 | Train Loss: 0.0000066 | Val Loss: 0.0000129 | save:0 
+2026-10-25 05:55:24,320 INFO: Epoch 273 | Train Loss: 0.0000066 | Val Loss: 0.0000095 | save:0 
+2026-10-25 05:56:50,987 INFO: Epoch 274 | Train Loss: 0.0000066 | Val Loss: 0.0000089 | save:0 
+2026-10-25 05:58:15,158 INFO: Epoch 275 | Train Loss: 0.0000066 | Val Loss: 0.0000113 | save:0 
+2026-10-25 05:59:41,208 INFO: Epoch 276 | Train Loss: 0.0000066 | Val Loss: 0.0000091 | save:0 
+2026-10-25 06:01:05,041 INFO: Epoch 277 | Train Loss: 0.0000066 | Val Loss: 0.0000096 | save:0 
+2026-10-25 06:02:29,724 INFO: Epoch 278 | Train Loss: 0.0000065 | Val Loss: 0.0000089 | save:0 
+2026-10-25 06:03:53,939 INFO: Epoch 279 | Train Loss: 0.0000066 | Val Loss: 0.0000096 | save:0 
+2026-10-25 06:05:18,807 INFO: Epoch 280 | Train Loss: 0.0000066 | Val Loss: 0.0000092 | save:0 
+2026-10-25 06:06:42,483 INFO: Epoch 281 | Train Loss: 0.0000065 | Val Loss: 0.0000088 | save:0 
+2026-10-25 06:08:08,605 INFO: Epoch 282 | Train Loss: 0.0000065 | Val Loss: 0.0000100 | save:0 
+2026-10-25 06:09:34,026 INFO: Epoch 283 | Train Loss: 0.0000065 | Val Loss: 0.0000090 | save:0 
+2026-10-25 06:11:00,652 INFO: Epoch 284 | Train Loss: 0.0000067 | Val Loss: 0.0000089 | save:0 
+2026-10-25 06:12:24,625 INFO: Epoch 285 | Train Loss: 0.0000066 | Val Loss: 0.0000096 | save:0 

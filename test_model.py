@@ -1,4 +1,6 @@
 import matplotlib
+# from sympy.printing.pytorch import torch
+
 matplotlib.use('Agg')
 # from matplotlib import pyplot as plt
 # import matplotlib.pyplot as plt
@@ -59,8 +61,8 @@ NMSE_state_list = []
 # signal = 'ILC_100M'
 # signal = 'ILC_400M'
 # signal = 'NXP_100M'
-# signal = 'YU'
-signal = 'OFDM_array_100M_16384QAM'
+# signal = 'OFDM_array_100M_16384QAM'
+signal = 'ILC_OFDM_array_100M_16384'
 
 count = 0
 for state in range(1):
@@ -78,14 +80,17 @@ for state in range(1):
         # 'DVR_9_25_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
         # 'DVR_9_30_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
         # 'DVR_9_35_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
-        # 'DVR_9_40_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
-        # 'DVR_9_45_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
-        # 'DVR_9_50_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
+        'DVR_9_40_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
+        'DVR_9_45_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
+        'DVR_9_50_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
+        'GMP_[7, 7, 7]_[40, 30, 30]_[20, 20]',
+        # 'GMP_[11, 9, 9]_[3, 3, 3]_[4, 4]',
         # 'AKPTDNN_ReLU_10_6_4',
-        'AKPTDNN_Tanh_40_6_4',
+        # 'AKPTDNN_Tanh_50_6_4',
 
-        'DVRNN_Tanh_3_40_6_12_8',
-
+        # 'DVRNN_Tanh_2_50_6_12_8',
+        # 'KFCNN_Tanh_2_50_19_12',
+        # 'PNRVTDNN_Tanh_50_3_32_24_16_12',
 
 
 
@@ -208,7 +213,7 @@ for state in range(1):
             logger.info(f'------------------------{Model[0]}_M{M}_K{K}-------------------------------')
             # 初始化模型
             dvr = DVR.DVR(M=M, threshold=threshold)
-            coef = dvr.DVR_e(x_train, y_train, alpha=1e-9)
+            coef = dvr.DVR_e(x_train, y_train, alpha=1e-7)
             y_pred = dvr.DVR_v(x_train, coef)
             logger.info(f'{Model[0]} train NMSE:')
             NMSE = cal.nmse(y_train[M + 11:], y_pred[M + 11:], logger, 1)
@@ -223,7 +228,7 @@ for state in range(1):
             filename = f"GMP_K{K}_L{L}_M{M}_{time.strftime('%Y%m%d%H%M')}"
             logger.info(f'----------------{Model[0]}_K{K}_L{L}_M{M}--------------------')
             start_time = time.time()  # 记录开始时间
-            coef = GMP.model_e(x_train, y_train,alpha=1e-5)
+            coef = GMP.model_e(x_train, y_train,alpha=1e-7)
             end_time = time.time()  # 记录结束时间
             elapsed_time = end_time - start_time
             # logger.info(f"model train time: {elapsed_time:.6f} s")
@@ -279,7 +284,7 @@ for state in range(1):
                 # Train from scratch (paper: lr=1e-4, epochs=2000, batch_size=2000)
                 model.model_train(
                     x_train, y_train, model_path, logger, 1,
-                    para=[0.001,500,512]
+                    para=[0.001,1000,512]
                 )
                 model.load_state_dict(torch.load(model_path))
                 logger.info(f"-------------------load model: {model_path}---------------------")
@@ -310,14 +315,14 @@ for state in range(1):
 
             layer_dims = []
 
-            input_size = M2+1  # 输入维度
-            output_size = (M+1)*K  # 输出维度
+            input_size = M+1  # 输入维度
+            output_size = (M2+1)*K  # 输出维度
             layer_dims.append(input_size)
             for size_str in Model[5:]:
                 size = ast.literal_eval(size_str)
                 layer_dims.append(size)
             layer_dims.append(output_size)
-            layer_dims_phase = [2 * (M2 + 1), M2 + 1, (M + 1) * K * 2]
+            layer_dims_phase = [2 * (M + 1), 8, (M2 + 1) * K * 2]
             model_path = f"{file_path}save/{Model[0]}_M{M}_M2{M2}_K{K}_layer{layer_dims}_Phase{layer_dims_phase}_{activation}_{time.strftime('%Y%m%d%H%M')}.pt"
 
             # trained_model = 'results/20250519/save/OB_DVR_NN_M15_K3_Tanh_202507201242.pt'# 好用
@@ -332,7 +337,7 @@ for state in range(1):
 
             if total_train == 1:
                 # model.load_state_dict(torch.load(trained_model))
-                model.model_train(x_train,y_train,model_path, logger,1,para=[0.001,300,512])
+                model.model_train(x_train,y_train,model_path, logger,1,para=[0.001,500,512,1e-5,1000])
                 model.load_state_dict(torch.load(model_path))
                 logger.info(f"-------------------load model: {model_path}---------------------")
                 start_time = time.time()  # 记录开始时间
@@ -341,17 +346,21 @@ for state in range(1):
                 y_coef = y_train[:]
                 x_coef_tensor = torch.from_numpy(x_coef).to(device)
                 y_coef_tensor = torch.from_numpy(y_coef).to(device)
-                sequences = fun.create_memory_seq(x_coef, M2)  # [N, M+1]
+                sequences = fun.create_memory_seq(x_coef, M)  # [N, M+1]
                 x_coef_window = torch.from_numpy(sequences).to(device)
-                y_sequences = fun.create_memory_seq(y_coef, M2)  # [N, M+1]
+                y_sequences = fun.create_memory_seq(y_coef, M)  # [N, M+1]
                 y_coef_window = torch.from_numpy(y_sequences).to(device)
-                model.coef = model.DVR_NN_e(x_coef_window,y_coef_tensor,alpha=1e-2,pri=1)
+                model.coef = model.DVR_NN_e(x_coef_window,y_coef_tensor,alpha=1e-5,pri=1)
 
-                y_pred = model.apply_dpd(x_train,model.coef)
+                y_pred = model.DVR_NN_v(x_coef_window,model.coef).cpu().detach().numpy()
                 logger.info(f'{Model[0]} train NMSE:')
                 NMSE = cal.nmse(y_train[M + 11:], y_pred[M + 11:], logger, 1)
 
-                y_pred = model.apply_dpd(x,model.coef)
+                x_val = x[:]
+                sequences = fun.create_memory_seq(x_val, M)  # [N, M+1]
+                x_val_window = torch.from_numpy(sequences).to(device)
+                # y_pred = torch.view_as_complex(model(x_val_window).cpu().detach()).numpy()
+                y_pred = model.DVR_NN_v(x_val_window,model.coef).cpu().detach().numpy()
                 end_time = time.time()  # 记录结束时间
                 elapsed_time = end_time - start_time
                 logger.info(f"model prediction time: {elapsed_time:.6f} s")
@@ -407,7 +416,7 @@ for state in range(1):
             if total_train == 1:
                 # model.load_state_dict(torch.load(trained_model))
                 # 训练前的模型参数
-                model.model_train(x_train,y_train,model_path, logger,1,para = [0.001,300,4096,1e-5,0.75,50])
+                model.model_train(x_train,y_train,model_path, logger,1,para = [0.001,500,512,1e-2,1000])
                 # 训练后的模型参数
                 model.load_state_dict(torch.load(model_path))
                 logger.info(f"-------------------load model: {model_path}--------------------  -")
@@ -424,6 +433,7 @@ for state in range(1):
                 # coef = model.DVR_NN_e(x_train, y_train,alpha=5e-2)
                 # y_pred = model.DVR_NN_v(x_train,coef)
                 y_pred = model.DVR_NN_v(x_coef_window,model.coef).cpu().detach().numpy()
+                # y_pred = torch.view_as_complex(model(x_coef_window).cpu().detach()).numpy()
                 # y_pred = model.apply_dpd(x_train,model.coef)
                 logger.info(f'{Model[0]} train NMSE:')
                 NMSE = cal.nmse(y_train[M + 11:], y_pred[M + 11:], logger, 1)
@@ -435,6 +445,7 @@ for state in range(1):
                 sequences = fun.create_memory_seq(x_val, M)  # [N, M+1]
                 x_val_window = torch.from_numpy(sequences).to(device)
 
+                # y_pred = torch.view_as_complex(model(x_val_window).cpu().detach()).numpy()
                 y_pred = model.DVR_NN_v(x_val_window,model.coef).cpu().detach().numpy()
                 end_time = time.time()  # 记录结束时间
                 elapsed_time = end_time - start_time
@@ -473,7 +484,7 @@ for state in range(1):
 
             if total_train == 1:
                 # model.load_state_dict(torch.load(trained_model))
-                model.model_train(x_train, y_train, model_path, logger, [0.001,300,512])
+                model.model_train(x_train, y_train, model_path, logger, [0.001,1000,512])
                 model.load_state_dict(torch.load(model_path))
                 logger.info(f"-------------------load model: {model_path}---------------------")
                 start_time = time.time()  # 记录开始时间

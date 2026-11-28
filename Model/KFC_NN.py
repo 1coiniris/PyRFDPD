@@ -54,7 +54,7 @@ class KFC_NN(nn.Module):
         if self.activation != "ABS":
             self.phase_layers = self.phase_layers[:-1]  # remove the last activation layer
 
-        self.linear = nn.Linear((K * (M + 1)+M+1) * 2, 2, bias=False).double()
+        self.linear = nn.Linear((K * (M2 + 1)+M+1) * 2, 2, bias=False).double()
 
         if self.activation != "ABS":
             if self.activation == "ReLU":
@@ -94,6 +94,7 @@ class KFC_NN(nn.Module):
         epochs = para[1]
         batch_size = para[2]
         alpha = para[3]
+        LS_step = para[4]
         device = self.device
 
         # optim
@@ -110,6 +111,9 @@ class KFC_NN(nn.Module):
         train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=False)
         val_dataset = TensorDataset(X_val, Y_val)
         val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False)
+        x_train_coef = X_train.to(device)
+        y_train_coef = Y_train.to(device)
+
 
         # train
         logger.info(f'------------------------Joint Training with Orthogonal Loss-------------------------------')
@@ -139,8 +143,8 @@ class KFC_NN(nn.Module):
                 targets = targets.to(device)
                 targets_real = torch.view_as_real(targets)
                 targets_real = targets_real.to(device)
-                if epochs-epoch<400:
-                    coef = self.DVR_NN_e(batch_x_signal,targets,alpha)
+                if epochs-epoch<LS_step:
+                    coef = self.DVR_NN_e(x_train_coef,y_train_coef,alpha)
                     outputs = self(batch_x_signal,coef)
                 else:
                     outputs = self(batch_x_signal)
@@ -167,8 +171,8 @@ class KFC_NN(nn.Module):
                     targets = targets.to(device)
                     targets_real = torch.view_as_real(targets)
                     targets_real = targets_real.to(device)
-                    if epochs - epoch < 400:
-                        coef = self.DVR_NN_e(batch_x_signal, targets, alpha)
+                    if epochs - epoch < LS_step:
+                        # coef = self.DVR_NN_e(batch_x_signal, targets, alpha)
                         val_outputs = self(batch_x_signal, coef)
                     else:
                         val_outputs = self(batch_x_signal)
@@ -296,7 +300,7 @@ class KFC_NN(nn.Module):
 
         # Phase net
         Phase_out_real = self.phase_layers(X_norm_real)
-        Phase_out_real = Phase_out_real.view(-1, (M + 1) * K, 2)  # [batch, (M+1)*k, 2]
+        Phase_out_real = Phase_out_real.view(-1, (self.M2 + 1) * K, 2)  # [batch, (M+1)*k, 2]
         Phase_out_norm = torch.view_as_complex(Phase_out_real)
         Phase_out = torch.conj(r).view(len(r), -1) * Phase_out_norm
         # a = torch.conj(r).view(len(r), -1)
@@ -442,7 +446,7 @@ class KFC_NN(nn.Module):
         M2 = self.M2
         # 转换为实部虚部分离格式
 
-        sequences = volterra_nn.create_memory_seq(x,M2)  # [N, M+1]
+        sequences = volterra_nn.create_memory_seq(x,M)  # [N, M+1]
 
         X_tensor = torch.from_numpy(sequences)
         # targets = volterra_nn.complex_to_real(y)    # [N, 1]
