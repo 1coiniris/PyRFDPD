@@ -173,15 +173,20 @@ class GMP:
                 for m in range(Mb):
                     xd = np.roll(x_target, l)
                     xdm = np.roll(xd, m + 1)
-                    X_lag[:, k * (Lb + Mb) + l * Mb + m] = xd * np.power(abs(xdm), k + 1)
+                    # NOTE: stride per k is Lb*Mb (fixed; was Lb+Mb which overwrote
+                    # columns and left part of the np.empty block uninitialised)
+                    X_lag[:, k * (Lb * Mb) + l * Mb + m] = xd * np.power(abs(xdm), k + 1)
 
-        X_lead = np.empty((N, Kc * Lb * Mb), dtype='complex')
+        X_lead = np.empty((N, Kc * Lc * Mc), dtype='complex')
         for k in range(Kc):
             for l in range(Lc):
                 for m in range(Mc):
                     xd = np.roll(x_target, l)
                     xdm = np.roll(xd, -(m + 1))
-                    X_lead[:, k * (Lc + Mc) + l * Mc + m] = xd * np.power(abs(xdm), k + 1)
+                    # NOTE: stride per k is Lc*Mc (fixed; was Lc+Mc)
+                    X_lead[:, k * (Lc * Mc) + l * Mc + m] = xd * np.power(abs(xdm), k + 1)
+
+        X = np.hstack((X_align, X_lag, X_lead))
 
         X = np.hstack((X_align, X_lag, X_lead))
         X[np.isnan(X)] = 0  # Remove NaN

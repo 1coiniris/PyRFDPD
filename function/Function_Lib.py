@@ -105,10 +105,10 @@ def get_data(signal,rate=0.6,state=3):
         elif signal == '100M':
             fs = 500e6
             BW = 100e6
-            data_file = 'data/PA_signal_100M_fs500M_4096QAM.mat'
+            data_file = 'data/Single_signal_YLQPA_202607211931.mat'
             data = loadmat(data_file)
-            xorg = data['x'][2000:]
-            yorg = data['y'][2000:]
+            xorg = data['x'][1000:]
+            yorg = data['y'][1000:]
         elif signal == 'ILC_400M':
             fs = 2e9
             BW = 400e6
@@ -131,7 +131,7 @@ def get_data(signal,rate=0.6,state=3):
             data_file = 'data/OFDM_array_signal_100M_fs500M_16384QAM.mat'
             data = loadmat(data_file)
             xorg = data['x'][0:]
-            yorg = data['y_woDPD'][0:]
+            yorg = data['y'][0:]
         elif signal == 'ILC_OFDM_array_100M_16384':
             fs = 500e6
             BW = 100e6

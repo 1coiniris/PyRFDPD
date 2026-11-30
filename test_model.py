@@ -25,10 +25,17 @@ import Model.RVTDNN as RVTDNN
 import Model.PNRVTDNN as PNRVTDNN
 import Model.AKPTDNN as AKPTDNN
 import Model.KFC_NN as KFCNN
+import Model.VDTDNN_KFC as VDTDNN_KFC
+import Model.PNTDNN_KFC as PNTDNN_KFC
 import argparse
 import time
 import os
 from function import Function_Calculate as cal, Function_Lib as fun
+try:
+    from function import KernelExport as kexp
+except Exception as _kernel_export_err:  # pragma: no cover
+    kexp = None
+    print(f'[warn] KernelExport import failed: {_kernel_export_err!r}')
 # from function import FunctionAnalyzer as analyzer
 # from tqdm import tqdm
 
@@ -52,17 +59,37 @@ os.makedirs(figure_path, exist_ok=True)
 os.makedirs(mat_path, exist_ok=True)
 os.makedirs(model_path, exist_ok=True)
 
+# ===================== 核函数矩阵 / 系数矩阵导出开关 =====================
+# 六类模型（DVR / GMP / DVRNN / KFCNN / VDTDNN_KFC / PNTDNN_KFC）正向建模完成后，
+# 把核函数矩阵 X (N×P) 与系数 coef (P×1) 导出到 results/modeling/kernel_data/kernel_*.mat，
+# 供 matlab/kernel_analysis/ 做频谱/时域对比分析。格式见 docs/kernel_export_contract.md。
+EXPORT_KERNEL = 1          # 1: 导出；0: 关闭（不影响原有建模/绘图流程）
+KERNEL_N_EXPORT = 16384    # 每个模型导出的样本数（与验证信号长度取小）
+kernel_data_dir = f'{file_path}kernel_data'
+os.makedirs(kernel_data_dir, exist_ok=True)
+
+
+def _export_kernel(kind, model_obj, coef=None):
+    """正向建模完成后导出核函数与系数（try/except 保护，失败不阻断主流程）。"""
+    if not EXPORT_KERNEL or kexp is None:
+        return
+    kexp.export_model_kernel_safe(
+        kind, model_obj, x=x, y=y, coef=coef, fs=fs, bw=BW,
+        out_dir=kernel_data_dir, signal_name=signal, model_tag=filename,
+        x_train=x_train, y_train=y_train, n_export=KERNEL_N_EXPORT,
+        logger=logger)
+
 plot_swich = 1
 NMSE_state_list = []
 ########################## 信号描述 ################################
 # signal = '400M' #'LMBA200M'
 # signal = 'LMBA200M'
-# signal = '100M'
+signal = '100M'
 # signal = 'ILC_100M'
 # signal = 'ILC_400M'
 # signal = 'NXP_100M'
 # signal = 'OFDM_array_100M_16384QAM'
-signal = 'ILC_OFDM_array_100M_16384'
+# signal = 'ILC_OFDM_array_100M_16384'
 
 count = 0
 for state in range(1):
@@ -80,10 +107,28 @@ for state in range(1):
         # 'DVR_9_25_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
         # 'DVR_9_30_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
         # 'DVR_9_35_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
-        'DVR_9_40_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
-        'DVR_9_45_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
-        'DVR_9_50_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
-        'GMP_[7, 7, 7]_[40, 30, 30]_[20, 20]',
+        # 'DVR_9_40_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
+        # 'DVR_9_45_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
+        # 'DVR_9_50_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
+        # 'DVR_9_7_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
+        # 'GMP_[5, 5, 5]_[40, 40, 40]_[15, 15]',
+        # 'GMP_[11, 9, 9]_[40, 20, 3]_[4, 4]',
+        # 'DVR_7_5_[0.1,0.3,0.4,0.5,0.6,0.8,0.9]_1e-9',
+        # 'DVR_9_5_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
+        'DVR_9_7_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
+        'GMP_[9, 7, 7]_[7, 3, 3]_[2, 2]',
+        # 'DVR_7_7_[0.1,0.3,0.4,0.5,0.6,0.8,0.9]_1e-9',
+        'DVRNN_Tanh_3_7_6_8_8',
+        'KFCNN_Tanh_5_7_7_8_8',
+        'VDTDNN_Tanh_3_7_16_14_12',
+        'PNTDNN_Tanh_3_7_32_32_24',
+        'VDTDNNKFC_Tanh_3_7_16_14_12',
+        'PNTDNNKFC_Tanh_3_7_32_32_24',
+        # 'VDTDNNKFC_Tanh_3_40_32_32',          # VDTDNN_KFC：activation_K_M_hidden...
+        # 'PNTDNNKFC_Tanh_3_40_32_32',        # PNTDNN_KFC：activation_K_M_P_hidden...
+        # 'GMP_[7, 5, 5]_[5, 3, 3]_[2, 2]',
+        # 'GMP_[7, 5, 5]_[7, 3, 3]_[2, 2]',
+        # 'GMP_[9, 7, 7]_[7, 3, 3]_[2, 2]',
         # 'GMP_[11, 9, 9]_[3, 3, 3]_[4, 4]',
         # 'AKPTDNN_ReLU_10_6_4',
         # 'AKPTDNN_Tanh_50_6_4',
@@ -158,32 +203,9 @@ for state in range(1):
         # 'GMP_[9, 5, 5]_[5, 5, 5]_[2, 2]',
         # 'GMP_[9, 7, 7]_[5, 5, 5]_[2, 2]',
         # 'GMP_[9, 7, 7]_[5, 5, 5]_[3, 3]',
-        # 'GMP_[9, 9, 9]_[7, 5, 5]_[3, 3]',
-        # 'GMP_[11, 3, 3]_[5, 3, 3]_[2, 2]',
-        # 'GMP_[11, 5, 5]_[5, 3, 3]_[2, 2]',
-        # 'GMP_[11, 7, 7]_[5, 3, 3]_[3, 3]',
-        # 'GMP_[11, 9, 9]_[5, 5, 5]_[3, 3]',
-        # 'GMP_[11, 9, 9]_[5, 5, 5]_[4, 4]',
-        # 'GMP_[5, 5, 5]_[3, 3, 3]_[2, 2]',
-        # 'GMP_[7, 5, 5]_[3, 3, 3]_[2, 2]',
-        # 'GMP_[7, 3, 3]_[3, 3, 3]_[2, 2]',
-        # 'GMP_[9, 3, 3]_[20, 10, 10]_[5, 5]',
-        # 'GMP_[9, 5, 5]_[20, 10, 10]_[5, 5]',
-        # 'GMP_[9, 7, 7]_[20, 10, 10]_[5, 5]',
-        # 'GMP_[9, 7, 7]_[20, 20, 20]_[5, 5]',
-        # 'GMP_[9, 9, 9]_[20, 10, 10]_[5, 5]',
-        # 'GMP_[11, 3, 3]_[3, 3, 3]_[2, 2]',
-        # 'GMP_[11, 5, 5]_[3, 3, 3]_[2, 2]',
-        # 'GMP_[11, 7, 7]_[3, 3, 3]_[3, 3]',
-        # 'GMP_[11, 9, 9]_[3, 3, 3]_[3, 3]',
-        # 'GMP_[11, 9, 9]_[3, 3, 3]_[4, 4]',
-
         #
         ]
-    #     # 'KFCNN_ReLU_1_7_7',
-    #     # 'KFCNN_ReLU_1_7_7_6_10',
-    #     # 'KFCNN_ReLU_2_7_7',
-    #     # 'KFCNN_ReLU_1_10_10',
+
     total_train = 1
 
     NMSE_list = []
@@ -193,6 +215,7 @@ for state in range(1):
     for test_state in test_map:
         count = count + 1
         Model = test_state.split('_')
+
         filename = f"Modeling_{time.strftime('%Y%m%d%H')}"
         if count ==1:
             parser = argparse.ArgumentParser(description='configTemplates')
@@ -219,6 +242,7 @@ for state in range(1):
             NMSE = cal.nmse(y_train[M + 11:], y_pred[M + 11:], logger, 1)
             y_pred = dvr.DVR_v(x, coef)
             logger.info(f'{Model[0]} coef num {len(coef)}')
+            _export_kernel('DVR', dvr, coef)
 
         if Model[0] == 'GMP':
             K = ast.literal_eval(Model[1])  # [int(num) for num in re.findall(r'\d+', Model[1])]
@@ -237,6 +261,7 @@ for state in range(1):
             NMSE = cal.nmse(y_train[max(M)+max(L) + 11:], y_pred[max(M)+max(L)  + 11:], logger, 1)
             logger.info(f'{Model[0]} coef num {len(coef)}')
             y_pred = GMP.model_v(x, coef)
+            _export_kernel('GMP', GMP, coef)
 
         if Model[0] == 'DDR':
             r = ast.literal_eval(Model[1])
@@ -337,7 +362,7 @@ for state in range(1):
 
             if total_train == 1:
                 # model.load_state_dict(torch.load(trained_model))
-                model.model_train(x_train,y_train,model_path, logger,1,para=[0.001,500,512,1e-5,1000])
+                model.model_train(x_train,y_train,model_path, logger,1,para=[0.001,1000,512,1e-5,0])
                 model.load_state_dict(torch.load(model_path))
                 logger.info(f"-------------------load model: {model_path}---------------------")
                 start_time = time.time()  # 记录开始时间
@@ -385,6 +410,9 @@ for state in range(1):
                 x_window = torch.from_numpy(sequences).to(device)
                 y_pred = model.DVR_NN_v(x_window,coef).cpu().detach().numpy()
                 X = model.get_basis(x_window)
+            # ===== 导出 KFCNN 核函数矩阵与系数 =====
+            filename = f"KFCNN_M{M}_M2{M2}_K{K}_{activation}_{time.strftime('%Y%m%d%H%M')}"
+            _export_kernel('KFCNN', model, getattr(model, 'coef', None))
 
 
         if Model[0] == 'DVRNN':
@@ -416,7 +444,7 @@ for state in range(1):
             if total_train == 1:
                 # model.load_state_dict(torch.load(trained_model))
                 # 训练前的模型参数
-                model.model_train(x_train,y_train,model_path, logger,1,para = [0.001,500,512,1e-2,1000])
+                model.model_train(x_train,y_train,model_path, logger,1,para = [0.001,1000,512,1e-2,0])
                 # 训练后的模型参数
                 model.load_state_dict(torch.load(model_path))
                 logger.info(f"-------------------load model: {model_path}--------------------  -")
@@ -459,8 +487,110 @@ for state in range(1):
                 sequences = fun.create_memory_seq(x, M)  # [N, M+1]
                 x_window = torch.from_numpy(sequences).to(device)
                 X = model.get_basis(x_window)
+            # ===== 导出 DVRNN 核函数矩阵与系数 =====
+            filename = f"DVRNN_M{M}_K{K}_term{term}_{activation}_{time.strftime('%Y%m%d%H%M')}"
+            _export_kernel('DVRNN', model, getattr(model, 'coef', None))
 
-        if Model[0] == 'PNRVTDNN':
+        if Model[0] == 'VDTDNNKFC':
+            # 参数设置：'VDTDNN_KFC_<activation>_<K>_<M>[_hidden...]'
+            #   前馈网络：|x(n-i)|^1..K -> 每个抽头一个幅度函数 A_i
+            #   核函数：phi_i = A_i * (cos(theta)+j sin(theta)) = A_i e^{j theta(n-i)}
+            #   输出：y = sum_i coef_i * phi_i，coef 用复数 LS 求解
+            activation = Model[1]
+            K = ast.literal_eval(Model[2])
+            M = ast.literal_eval(Model[3])
+            layer_dims = [K * (M + 1)]          # 输入：K 个幂次的记忆包络
+            for size_str in Model[4:]:
+                layer_dims.append(ast.literal_eval(size_str))
+            layer_dims.append(M + 1)            # 每个抽头一个幅度函数 -> P=M+1
+
+            model_path = f"{file_path}save/{Model[0]}_M{M}_K{K}_layer_{layer_dims}_{activation}_{time.strftime('%Y%m%d%H%M')}.pt"
+            trained_model = ''                  # total_train=0 时在这里填已有 .pt 路径
+            logger.info(f'------signal BW{BW / 1e6}M fs{fs / 1e6}MHz------')
+            logger.info(f'------------------------{Model[0]}_M{M}_K{K}_layer{layer_dims}_{activation}-------------------------------')
+
+            model = VDTDNN_KFC.VDTDNN_KFC(layer_dims, M=M, K=K, activation=activation).to(device)
+            fun.model_structure(model, logger)
+
+            if total_train == 1:
+                model.model_train(x_train, y_train, model_path, logger, 1, para=[0.001, 1000, 512, 1e-5, 0])
+                model.load_state_dict(torch.load(model_path))
+                logger.info(f"-------------------load model: {model_path}---------------------")
+            else:
+                assert trained_model, 'VDTDNN_KFC: total_train=0 时请在 trained_model 中填写 .pt 路径'
+                model.load_state_dict(torch.load(trained_model))
+
+            # 冻结核函数网络，用复数 LS 提取 LIP 系数
+            sequences = fun.create_memory_seq(x_train, M)  # [N, M+1]
+            x_coef_window = torch.from_numpy(sequences).to(device)
+            y_coef_tensor = torch.from_numpy(y_train).to(device)
+            model.coef = model.DVR_NN_e(x_coef_window, y_coef_tensor, alpha=1e-5, pri=1)
+            y_pred = model.DVR_NN_v(x_coef_window, model.coef).cpu().detach().numpy()
+            logger.info(f'{Model[0]} train NMSE:')
+            NMSE = cal.nmse(y_train[M + 11:], y_pred[M + 11:], logger, 1)
+
+            start_time = time.time()
+            sequences = fun.create_memory_seq(x, M)        # [N, M+1]
+            x_val_window = torch.from_numpy(sequences).to(device)
+            y_pred = model.DVR_NN_v(x_val_window, model.coef).cpu().detach().numpy()
+            elapsed_time = time.time() - start_time
+            logger.info(f"model prediction time: {elapsed_time:.6f} s")
+            logger.info(f'COEF number: {len(model.coef)} ')
+            # ===== 导出 VDTDNN_KFC 核函数矩阵与系数 =====
+            filename = f"VDTDNN_KFC_M{M}_K{K}_layer{layer_dims}_{activation}_{time.strftime('%Y%m%d%H%M')}"
+            _export_kernel('VDTDNN_KFC', model, getattr(model, 'coef', None))
+
+        if Model[0] == 'PNTDNNKFC':
+            # 参数设置：'PNTDNN_KFC_<activation>_<K>_<M>_<P>[_hidden...]'
+            #   相位归一化后，前馈网络输出 P 个核函数的实部/虚部（2P 个实数）
+            #   线性组合得到归一化域输出，再乘 conj(r) 做输出相位恢复
+            activation = Model[1]
+            K = ast.literal_eval(Model[2])
+            M = ast.literal_eval(Model[3])
+            P = ast.literal_eval(Model[4])
+            input_size = 2 * (M + 1) + K * (M + 1) - 1   # [Re(X_norm), Im 去掉当前, |x|^1..K]
+            layer_dims = [input_size]
+            for size_str in Model[5:]:
+                layer_dims.append(ast.literal_eval(size_str))
+            layer_dims.append(2 * P)            # 实部 + 虚部
+
+            model_path = f"{file_path}save/{Model[0]}_M{M}_K{K}_P{P}_layer_{layer_dims}_{activation}_{time.strftime('%Y%m%d%H%M')}.pt"
+            trained_model = ''                  # total_train=0 时在这里填已有 .pt 路径
+            logger.info(f'------signal BW{BW / 1e6}M fs{fs / 1e6}MHz------')
+            logger.info(f'------------------------{Model[0]}_M{M}_K{K}_P{P}_layer{layer_dims}_{activation}-------------------------------')
+
+            model = PNTDNN_KFC.PNTDNN_KFC(layer_dims, M=M, K=K, activation=activation).to(device)
+            fun.model_structure(model, logger)
+
+            if total_train == 1:
+                model.model_train(x_train, y_train, model_path, logger, 1, para=[0.001, 1000, 512, 1e-5, 0])
+                model.load_state_dict(torch.load(model_path))
+                logger.info(f"-------------------load model: {model_path}---------------------")
+            else:
+                assert trained_model, 'PNTDNN_KFC: total_train=0 时请在 trained_model 中填写 .pt 路径'
+                model.load_state_dict(torch.load(trained_model))
+
+            # 冻结核函数网络，用复数 LS 提取 LIP 系数（get_basis 已含输出相位恢复）
+            sequences = fun.create_memory_seq(x_train, M)  # [N, M+1]
+            x_coef_window = torch.from_numpy(sequences).to(device)
+            y_coef_tensor = torch.from_numpy(y_train).to(device)
+            model.coef = model.DVR_NN_e(x_coef_window, y_coef_tensor, alpha=1e-5, pri=1)
+            y_pred = model.DVR_NN_v(x_coef_window, model.coef).cpu().detach().numpy()
+            logger.info(f'{Model[0]} train NMSE:')
+            NMSE = cal.nmse(y_train[M + 11:], y_pred[M + 11:], logger, 1)
+
+            start_time = time.time()
+            sequences = fun.create_memory_seq(x, M)        # [N, M+1]
+            x_val_window = torch.from_numpy(sequences).to(device)
+            y_pred = model.DVR_NN_v(x_val_window, model.coef).cpu().detach().numpy()
+            elapsed_time = time.time() - start_time
+            logger.info(f"model prediction time: {elapsed_time:.6f} s")
+            logger.info(f'COEF number: {len(model.coef)} ')
+            # ===== 导出 PNTDNN_KFC 核函数矩阵与系数 =====
+            filename = f"PNTDNN_KFC_M{M}_K{K}_P{P}_layer{layer_dims}_{activation}_{time.strftime('%Y%m%d%H%M')}"
+            _export_kernel('PNTDNN_KFC', model, getattr(model, 'coef', None))
+
+        if Model[0] == 'PNTDNN':
             activation = Model[1]
             M = ast.literal_eval(Model[2])
             K = ast.literal_eval(Model[3])
@@ -529,7 +659,7 @@ for state in range(1):
 
             if total_train == 1:
                 # model.load_state_dict(torch.load(trained_model))
-                model.model_train(x_train, y_train, model_path, logger, 1,para = [0.001,500,512])
+                model.model_train(x_train, y_train, model_path, logger, 1,para = [0.001,1000,512])
                 model.load_state_dict(torch.load(model_path))
                 logger.info(f"-------------------load model: {model_path}---------------------")
                 start_time = time.time()  # 记录开始时间
