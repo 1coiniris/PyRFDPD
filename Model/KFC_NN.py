@@ -54,7 +54,7 @@ class KFC_NN(nn.Module):
         if self.activation != "ABS":
             self.phase_layers = self.phase_layers[:-1]  # remove the last activation layer
 
-        self.linear = nn.Linear((K * (M2 + 1)+M+1) * 2, 2, bias=False).double()
+        self.linear = nn.Linear((K * (M2 + 1)) * 2, 2, bias=False).double()#+M+1
 
         if self.activation != "ABS":
             if self.activation == "ReLU":
@@ -340,7 +340,7 @@ class KFC_NN(nn.Module):
         # DVR_out_DDR_1 = DVR_core * DVR_X
         # DVR_out_DDR_2 = DVR_core * DVR_xn * DVR_xn * torch.conj(DVR_X)
         #
-        DVR_out_full = torch.concatenate((DVR_out_full,DVR_out_linear ), dim=1)#DVR_out_linear
+        DVR_out_full = torch.concatenate((DVR_out_full,), dim=1)#DVR_out_linear,DVR_out_linear
         # # 添加正交化层
         # # 使用QR分解（更稳定）
         # # Q, R = torch.linalg.qr(DVR_out_full,mode='reduced')

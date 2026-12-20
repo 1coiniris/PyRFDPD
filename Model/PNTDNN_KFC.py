@@ -70,7 +70,7 @@ class PNTDNN_KFC(nn.Module):
 
         # 隐藏层 + 最后一层线性输出 2P 个实数值（实部/虚部）
         self.layers = nn.Sequential()
-        for index, (in_dim, out_dim) in enumerate(zip(layer_dims[:-2], layer_dims[1:-1])):
+        for index, (in_dim, out_dim) in enumerate(zip(layer_dims[:-1], layer_dims[1:])):
             self.layers.add_module(f"linear {index}", nn.Linear(int(in_dim), int(out_dim)).double())
             if activation == "ReLU":
                 self.layers.add_module(f"actFunc {index}", nn.ReLU())
@@ -84,8 +84,8 @@ class PNTDNN_KFC(nn.Module):
                 pass
             else:
                 raise ValueError(f'不支持的 activation: {activation}')
-        self.layers.add_module("linear re/im",
-                               nn.Linear(int(layer_dims[-2]), int(layer_dims[-1]), bias=False).double())
+        # self.layers.add_module("linear re/im",
+        #                        nn.Linear(int(layer_dims[-2]), int(layer_dims[-1]), bias=True).double())
 
         # 与 DVRNN/KFCNN 对齐的实值输出层（仅用于 forward(coef=None) 的独立前向/联合训练基线）
         self.linear = nn.Linear(2 * self.P, 2, bias=False).double()

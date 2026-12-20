@@ -84,15 +84,15 @@ NMSE_state_list = []
 ########################## 信号描述 ################################
 # signal = '400M' #'LMBA200M'
 # signal = 'LMBA200M'
-signal = '100M'
+# signal = '100M'
 # signal = 'ILC_100M'
 # signal = 'ILC_400M'
 # signal = 'NXP_100M'
-# signal = 'OFDM_array_100M_16384QAM'
+signal = 'OFDM_array_100M_16384QAM'
 # signal = 'ILC_OFDM_array_100M_16384'
 
 count = 0
-for state in range(1):
+for state in range(3):
     x_train, y_train, x, y, fs, BW = fun.get_data(signal,state = state)
     figure_path = 'results/modeling/figure'
     if plot_swich:
@@ -111,19 +111,32 @@ for state in range(1):
         # 'DVR_9_45_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
         # 'DVR_9_50_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
         # 'DVR_9_7_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
-        # 'GMP_[5, 5, 5]_[40, 40, 40]_[15, 15]',
+        # 'GMP_[7, 5, 5]_[20, 10, 10]_[5, 5]',
+        # 'GMP_[7, 5, 5]_[20, 15, 15]_[10, 10]',
+        # 'GMP_[7, 5, 5]_[30, 15, 15]_[10, 10]',
+        # 'GMP_[7, 5, 5]_[40, 15, 15]_[10, 10]',
+        # 'GMP_[7, 5, 5]_[40, 25, 25]_[10, 10]',
+        # 'GMP_[7, 5, 5]_[40, 25, 25]_[15, 15]',
+        #
+        # 'DVRNN_Tanh_3_40_6_16_8',
+        # 'KFCNN_Tanh_3_40_20_8_8',
+        # 'VDTDNN_Tanh_3_40_32_32_24',
+        # 'VDTDNNKFC_Tanh_3_40_32_32_24',
+        # 'PNTDNN_Tanh_3_40_16_12_8',
+        'PNTDNNKFC_Tanh_3_40_4_16_12_8',
+
         # 'GMP_[11, 9, 9]_[40, 20, 3]_[4, 4]',
         # 'DVR_7_5_[0.1,0.3,0.4,0.5,0.6,0.8,0.9]_1e-9',
         # 'DVR_9_5_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
-        'DVR_9_7_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
-        'GMP_[9, 7, 7]_[7, 3, 3]_[2, 2]',
+        # 'DVR_9_7_[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]_1e-9',
+        # 'GMP_[9, 7, 7]_[7, 3, 3]_[2, 2]',
         # 'DVR_7_7_[0.1,0.3,0.4,0.5,0.6,0.8,0.9]_1e-9',
-        'DVRNN_Tanh_3_7_6_8_8',
-        'KFCNN_Tanh_5_7_7_8_8',
-        'VDTDNN_Tanh_3_7_16_14_12',
-        'PNTDNN_Tanh_3_7_32_32_24',
-        'VDTDNNKFC_Tanh_3_7_16_14_12',
-        'PNTDNNKFC_Tanh_3_7_32_32_24',
+        # 'DVRNN_Tanh_3_7_6_8_8',
+        # 'KFCNN_Tanh_5_7_7_8_8',
+        # 'VDTDNN_Tanh_3_7_16_14_12',
+        # 'PNTDNN_Tanh_3_7_32_32_24',
+        # 'VDTDNNKFC_Tanh_3_7_16_14_12',
+        # 'PNTDNNKFC_Tanh_3_7_32_32_24',
         # 'VDTDNNKFC_Tanh_3_40_32_32',          # VDTDNN_KFC：activation_K_M_hidden...
         # 'PNTDNNKFC_Tanh_3_40_32_32',        # PNTDNN_KFC：activation_K_M_P_hidden...
         # 'GMP_[7, 5, 5]_[5, 3, 3]_[2, 2]',
@@ -347,7 +360,7 @@ for state in range(1):
                 size = ast.literal_eval(size_str)
                 layer_dims.append(size)
             layer_dims.append(output_size)
-            layer_dims_phase = [2 * (M + 1), 8, (M2 + 1) * K * 2]
+            layer_dims_phase = [2 * (M + 1), 16, (M2 + 1) * K * 2]
             model_path = f"{file_path}save/{Model[0]}_M{M}_M2{M2}_K{K}_layer{layer_dims}_Phase{layer_dims_phase}_{activation}_{time.strftime('%Y%m%d%H%M')}.pt"
 
             # trained_model = 'results/20250519/save/OB_DVR_NN_M15_K3_Tanh_202507201242.pt'# 好用
@@ -552,10 +565,10 @@ for state in range(1):
             layer_dims = [input_size]
             for size_str in Model[5:]:
                 layer_dims.append(ast.literal_eval(size_str))
-            layer_dims.append(2 * P)            # 实部 + 虚部
+            # layer_dims.append(2 * P)            # 实部 + 虚部
 
             model_path = f"{file_path}save/{Model[0]}_M{M}_K{K}_P{P}_layer_{layer_dims}_{activation}_{time.strftime('%Y%m%d%H%M')}.pt"
-            trained_model = ''                  # total_train=0 时在这里填已有 .pt 路径
+            trained_model = 'results/modeling/save/PNTDNNKFC_M40_K3_P4_layer_[204, 16, 12, 8]_Tanh_202612201502.pt'                  # total_train=0 时在这里填已有 .pt 路径
             logger.info(f'------signal BW{BW / 1e6}M fs{fs / 1e6}MHz------')
             logger.info(f'------------------------{Model[0]}_M{M}_K{K}_P{P}_layer{layer_dims}_{activation}-------------------------------')
 
@@ -592,8 +605,8 @@ for state in range(1):
 
         if Model[0] == 'PNTDNN':
             activation = Model[1]
-            M = ast.literal_eval(Model[2])
-            K = ast.literal_eval(Model[3])
+            K = ast.literal_eval(Model[2])
+            M = ast.literal_eval(Model[3])
             layer_dims = []
 
             input_size = 2 * (M + 1) + K * (M + 1)-1  # 输入维度
@@ -634,8 +647,8 @@ for state in range(1):
 
         if Model[0] == 'VDTDNN':
             activation = Model[1]
-            M = ast.literal_eval(Model[2])
-            K = ast.literal_eval(Model[3])
+            K = ast.literal_eval(Model[2])
+            M = ast.literal_eval(Model[3])
             layer_dims = []
 
             input_size = K * (M + 1)  # 输入维度
