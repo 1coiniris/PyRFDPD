@@ -1,0 +1,89 @@
+2026-12-20 20:56:49,897 INFO: ----------------GMP_K[7, 5, 5]_L[10, 5, 5]_M[5, 5]-------------------- 
+2026-12-20 20:56:50,985 INFO: GMP train NMSE: 
+2026-12-20 20:56:50,986 INFO: NMSE: -28.314 dB 
+2026-12-20 20:56:50,986 INFO: GMP coef num 320 
+2026-12-20 20:56:51,387 INFO: [GMP] kernel exported: results/modeling/kernel_data\kernel_GMP_K[7, 5, 5]_L[10, 5, 5]_M[5, 5]_202612202056.mat  N=16384 P=320 row_start=27 NMSE=-28.04 dB groups=['ALIGN', 'LAG', 'LEAD'] 
+2026-12-20 20:56:51,390 INFO: signal without DPD 
+2026-12-20 20:56:51,391 INFO: NMSE: -19.947 dB 
+2026-12-20 20:56:51,393 INFO: ACPR1_L: -36.051 dBc, ACPR1_U: -30.935 dBc 
+2026-12-20 20:56:51,393 INFO: signal with GMP Model: 
+2026-12-20 20:56:51,394 INFO: NMSE: -28.027 dB 
+2026-12-20 20:56:51,396 INFO: ACPR1_L: -37.165 dBc, ACPR1_U: -31.466 dBc 
+2026-12-20 20:56:52,444 INFO: ----------------GMP_K[7, 5, 5]_L[10, 10, 10]_M[10, 10]-------------------- 
+2026-12-20 20:56:57,528 INFO: GMP train NMSE: 
+2026-12-20 20:56:57,529 INFO: NMSE: -33.102 dB 
+2026-12-20 20:56:57,529 INFO: GMP coef num 1070 
+2026-12-20 20:56:59,796 INFO: [GMP] kernel exported: results/modeling/kernel_data\kernel_GMP_K[7, 5, 5]_L[10, 10, 10]_M[10, 10]_202612202056.mat  N=16384 P=1070 row_start=32 NMSE=-32.71 dB groups=['ALIGN', 'LAG', 'LEAD'] 
+2026-12-20 20:56:59,818 INFO: signal without DPD 
+2026-12-20 20:56:59,818 INFO: NMSE: -19.947 dB 
+2026-12-20 20:56:59,821 INFO: ACPR1_L: -36.051 dBc, ACPR1_U: -30.935 dBc 
+2026-12-20 20:56:59,821 INFO: signal with GMP Model: 
+2026-12-20 20:56:59,821 INFO: NMSE: -32.697 dB 
+2026-12-20 20:56:59,824 INFO: ACPR1_L: -36.328 dBc, ACPR1_U: -31.202 dBc 
+2026-12-20 20:57:01,013 INFO: ----------------GMP_K[7, 5, 5]_L[20, 10, 10]_M[5, 5]-------------------- 
+2026-12-20 20:57:03,710 INFO: GMP train NMSE: 
+2026-12-20 20:57:03,710 INFO: NMSE: -29.492 dB 
+2026-12-20 20:57:03,710 INFO: GMP coef num 640 
+2026-12-20 20:57:04,898 INFO: [GMP] kernel exported: results/modeling/kernel_data\kernel_GMP_K[7, 5, 5]_L[20, 10, 10]_M[5, 5]_202612202057.mat  N=16384 P=640 row_start=37 NMSE=-29.15 dB groups=['ALIGN', 'LAG', 'LEAD'] 
+2026-12-20 20:57:04,909 INFO: signal without DPD 
+2026-12-20 20:57:04,910 INFO: NMSE: -19.947 dB 
+2026-12-20 20:57:04,912 INFO: ACPR1_L: -36.051 dBc, ACPR1_U: -30.935 dBc 
+2026-12-20 20:57:04,912 INFO: signal with GMP Model: 
+2026-12-20 20:57:04,912 INFO: NMSE: -29.110 dB 
+2026-12-20 20:57:04,914 INFO: ACPR1_L: -36.330 dBc, ACPR1_U: -31.232 dBc 
+2026-12-20 20:57:05,957 INFO: ----------------GMP_K[7, 5, 5]_L[20, 15, 15]_M[10, 10]-------------------- 
+2026-12-20 20:57:15,139 INFO: GMP train NMSE: 
+2026-12-20 20:57:15,140 INFO: NMSE: -34.321 dB 
+2026-12-20 20:57:15,141 INFO: GMP coef num 1640 
+2026-12-20 20:57:19,375 INFO: [GMP] kernel exported: results/modeling/kernel_data\kernel_GMP_K[7, 5, 5]_L[20, 15, 15]_M[10, 10]_202612202057.mat  N=16384 P=1640 row_start=42 NMSE=-33.80 dB groups=['ALIGN', 'LAG', 'LEAD'] 
+2026-12-20 20:57:19,404 INFO: signal without DPD 
+2026-12-20 20:57:19,404 INFO: NMSE: -19.947 dB 
+2026-12-20 20:57:19,406 INFO: ACPR1_L: -36.051 dBc, ACPR1_U: -30.935 dBc 
+2026-12-20 20:57:19,406 INFO: signal with GMP Model: 
+2026-12-20 20:57:19,407 INFO: NMSE: -33.832 dB 
+2026-12-20 20:57:19,409 INFO: ACPR1_L: -36.439 dBc, ACPR1_U: -31.166 dBc 
+2026-12-20 20:57:20,445 INFO: ----------------GMP_K[7, 5, 5]_L[25, 15, 15]_M[10, 10]-------------------- 
+2026-12-20 20:57:31,937 INFO: GMP train NMSE: 
+2026-12-20 20:57:31,938 INFO: NMSE: -34.330 dB 
+2026-12-20 20:57:31,938 INFO: GMP coef num 1675 
+2026-12-20 20:57:35,760 INFO: [GMP] kernel exported: results/modeling/kernel_data\kernel_GMP_K[7, 5, 5]_L[25, 15, 15]_M[10, 10]_202612202057.mat  N=16384 P=1675 row_start=47 NMSE=-33.81 dB groups=['ALIGN', 'LAG', 'LEAD'] 
+2026-12-20 20:57:35,788 INFO: signal without DPD 
+2026-12-20 20:57:35,789 INFO: NMSE: -19.947 dB 
+2026-12-20 20:57:35,791 INFO: ACPR1_L: -36.051 dBc, ACPR1_U: -30.935 dBc 
+2026-12-20 20:57:35,791 INFO: signal with GMP Model: 
+2026-12-20 20:57:35,791 INFO: NMSE: -33.828 dB 
+2026-12-20 20:57:35,793 INFO: ACPR1_L: -36.447 dBc, ACPR1_U: -31.167 dBc 
+2026-12-20 20:57:36,837 INFO: ----------------GMP_K[7, 5, 5]_L[30, 15, 15]_M[10, 10]-------------------- 
+2026-12-20 20:57:46,492 INFO: GMP train NMSE: 
+2026-12-20 20:57:46,493 INFO: NMSE: -34.323 dB 
+2026-12-20 20:57:46,493 INFO: GMP coef num 1710 
+2026-12-20 20:57:50,395 INFO: [GMP] kernel exported: results/modeling/kernel_data\kernel_GMP_K[7, 5, 5]_L[30, 15, 15]_M[10, 10]_202612202057.mat  N=16384 P=1710 row_start=52 NMSE=-33.80 dB groups=['ALIGN', 'LAG', 'LEAD'] 
+2026-12-20 20:57:50,423 INFO: signal without DPD 
+2026-12-20 20:57:50,423 INFO: NMSE: -19.947 dB 
+2026-12-20 20:57:50,426 INFO: ACPR1_L: -36.051 dBc, ACPR1_U: -30.935 dBc 
+2026-12-20 20:57:50,426 INFO: signal with GMP Model: 
+2026-12-20 20:57:50,426 INFO: NMSE: -33.812 dB 
+2026-12-20 20:57:50,429 INFO: ACPR1_L: -36.451 dBc, ACPR1_U: -31.171 dBc 
+2026-12-20 20:57:51,475 INFO: ----------------GMP_K[7, 5, 5]_L[35, 15, 15]_M[10, 10]-------------------- 
+2026-12-20 20:58:01,977 INFO: GMP train NMSE: 
+2026-12-20 20:58:01,979 INFO: NMSE: -34.322 dB 
+2026-12-20 20:58:01,979 INFO: GMP coef num 1745 
+2026-12-20 20:58:06,021 INFO: [GMP] kernel exported: results/modeling/kernel_data\kernel_GMP_K[7, 5, 5]_L[35, 15, 15]_M[10, 10]_202612202057.mat  N=16384 P=1745 row_start=57 NMSE=-33.79 dB groups=['ALIGN', 'LAG', 'LEAD'] 
+2026-12-20 20:58:06,051 INFO: signal without DPD 
+2026-12-20 20:58:06,051 INFO: NMSE: -19.947 dB 
+2026-12-20 20:58:06,054 INFO: ACPR1_L: -36.051 dBc, ACPR1_U: -30.935 dBc 
+2026-12-20 20:58:06,054 INFO: signal with GMP Model: 
+2026-12-20 20:58:06,055 INFO: NMSE: -33.803 dB 
+2026-12-20 20:58:06,057 INFO: ACPR1_L: -36.450 dBc, ACPR1_U: -31.169 dBc 
+2026-12-20 20:58:07,106 INFO: ----------------GMP_K[7, 5, 5]_L[40, 15, 15]_M[10, 10]-------------------- 
+2026-12-20 20:58:16,459 INFO: GMP train NMSE: 
+2026-12-20 20:58:16,460 INFO: NMSE: -34.322 dB 
+2026-12-20 20:58:16,460 INFO: GMP coef num 1780 
+2026-12-20 20:58:20,430 INFO: [GMP] kernel exported: results/modeling/kernel_data\kernel_GMP_K[7, 5, 5]_L[40, 15, 15]_M[10, 10]_202612202058.mat  N=16384 P=1780 row_start=62 NMSE=-33.78 dB groups=['ALIGN', 'LAG', 'LEAD'] 
+2026-12-20 20:58:20,462 INFO: signal without DPD 
+2026-12-20 20:58:20,462 INFO: NMSE: -19.947 dB 
+2026-12-20 20:58:20,465 INFO: ACPR1_L: -36.051 dBc, ACPR1_U: -30.935 dBc 
+2026-12-20 20:58:20,465 INFO: signal with GMP Model: 
+2026-12-20 20:58:20,465 INFO: NMSE: -33.789 dB 
+2026-12-20 20:58:20,467 INFO: ACPR1_L: -36.444 dBc, ACPR1_U: -31.169 dBc 
+2026-12-20 20:59:19,788 INFO: ----------------GMP_K[7, 5, 5]_L[25, 20, 20]_M[15, 15]-------------------- 

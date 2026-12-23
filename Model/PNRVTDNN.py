@@ -48,7 +48,7 @@ class PNRVTDNN(nn.Module):
 
         # 2. 添加包络及其幂次项
         envelope_features = A
-        for order in range(1,self.K):
+        for order in range(2,self.K+1):
             envelope_features = torch.concat((envelope_features, A ** order), dim=1)
             # envelope_features.append(A ** order)
 

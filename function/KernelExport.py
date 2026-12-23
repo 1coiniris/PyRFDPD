@@ -240,20 +240,23 @@ def build_dvrnn_meta(M, K, term):
     return meta_
 
 
-def build_kfcnn_meta(win_len, M2, K):
+def build_kfcnn_meta(win_len, M2, K, include_linear=True):
     """KFCNN (Model/KFC_NN.py: get_basis) 的组/列元数据。
 
     - KFC: K(M2+1) 列，由全连接幅度网络 + 相位网络生成，**无固定物理延迟索引**，
           约定 mem_delay=-1，nlin=(组内列号 % K)+1；
-    - LIN: win_len 列（win_len = model.DVR_layers[0].in_features = M+1）。
+    - LIN: 可选的 win_len 列（win_len = model.DVR_layers[0].in_features = M+1）。
       `get_basis` 的 LIN 列直接取记忆窗口 ``[x(n-M),...,x(n)]``（最老 → 最新），
       窗口第 q 列的**物理延迟是 d = win_len-1-q**，因此元数据记录 d（而非 q）。
+    - AKFCNN 的基函数只包含 KFC 部分（BO 层已经压缩记忆），应传
+      include_linear=False；此时 P=(M2+1)*K。
     """
     win_len = int(win_len)
     M2 = int(M2)
     K = int(K)
+    include_linear = bool(include_linear)
     m = _empty_meta()
-    m['group_names'] = ['KFC', 'LIN']
+    m['group_names'] = ['KFC', 'LIN'] if include_linear else ['KFC']
     c = 0
     n_kfc = (M2 + 1) * K
     for p in range(n_kfc):
@@ -261,13 +264,14 @@ def build_kfcnn_meta(win_len, M2, K):
         m['nlin'].append(p % K + 1)
         m['labels'].append(f'KFC p={p} branch={p % K + 1}')
         m['col_index'].append(c); c += 1
-    for q in range(win_len):
-        d = win_len - 1 - q                       # 窗口列 q -> 物理延迟 d
-        m['group_id'].append(2); m['mem_delay'].append(d); m['env_delay'].append(0)
-        m['nlin'].append(0); m['labels'].append(f'LIN m={d}')
-        m['col_index'].append(c); c += 1
+    if include_linear:
+        for q in range(win_len):
+            d = win_len - 1 - q                       # 窗口列 q -> 物理延迟 d
+            m['group_id'].append(2); m['mem_delay'].append(d); m['env_delay'].append(0)
+            m['nlin'].append(0); m['labels'].append(f'LIN m={d}')
+            m['col_index'].append(c); c += 1
     meta_ = _finalize_meta(m)
-    expected = (M2 + 1) * K + win_len
+    expected = (M2 + 1) * K + (win_len if include_linear else 0)
     if meta_['labels'].size != expected:
         raise AssertionError(f'KFCNN meta cols {meta_["labels"].size} != {expected}')
     return meta_
@@ -497,12 +501,24 @@ def describe_model(model_name, model):
         dims = _seq_layer_dims(model.DVR_layers)
         if not dims:
             raise ValueError('KFCNN: 无法从 DVR_layers 推断层结构')
-        win_len = int(dims[0])
+        # AKFCNN 的 DVR_layers 输入是 BO 压缩后的 M2+1，但模型的真实输入窗口仍是 M+1。
+        # 这里统一用 model.M+1 作为窗口长度；BO 的压缩维度不改变外部窗口长度。
+        win_len = int(getattr(model, 'M', dims[0] - 1)) + 1
         M2 = int(model.M2)
         K = int(model.K)
-        meta = build_kfcnn_meta(win_len, M2, K)
+        base_p = (M2 + 1) * K
+        lin_in = int(model.linear.in_features) // 2 if hasattr(model, 'linear') else base_p
+        if lin_in == base_p:
+            include_linear = False
+        elif lin_in == base_p + win_len:
+            include_linear = True
+        else:
+            raise AssertionError(
+                f'KFCNN: linear.in_features/2={lin_in} 与 KFC 基函数列数 {base_p} '
+                f'或 KFC+LIN 列数 {base_p + win_len} 都不一致；'
+                f'M={win_len - 1}，M2={M2}，K={K}')
+        meta = build_kfcnn_meta(win_len, M2, K, include_linear=include_linear)
         P = int(meta['labels'].size)
-        lin_in = int(model.linear.in_features) // 2 if hasattr(model, 'linear') else P
         if lin_in != P:
             raise AssertionError(
                 f'KFCNN 基函数列数 {P} 与 linear.in_features/2 {lin_in} 不一致；'
@@ -561,7 +577,8 @@ def _dvrnn_params(model):
 def _kfcnn_params(model):
     dims = _seq_layer_dims(model.DVR_layers)
     dims_phase = _seq_layer_dims(model.phase_layers)
-    return dict(M=np.int32(int(dims[0]) - 1), M2=np.int32(int(model.M2)),
+    M = int(getattr(model, 'M', dims[0] - 1))
+    return dict(M=np.int32(M), M2=np.int32(int(model.M2)),
                 K=np.int32(int(model.K)),
                 layer_dims=np.asarray(dims, dtype=np.int32).reshape(1, -1),
                 layer_dims_phase=np.asarray(dims_phase, dtype=np.int32).reshape(1, -1),

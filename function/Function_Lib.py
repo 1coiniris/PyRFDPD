@@ -128,10 +128,10 @@ def get_data(signal,rate=0.6,state=3):
         elif signal == 'OFDM_array_100M_16384QAM':
             fs = 500e6
             BW = 100e6
-            data_file = 'data/OFDM_array_50M_signal_100M_fs500M_16384QAM.mat'
+            data_file = 'data/OFDM_array_200M_signal_100M_fs500M_16384QAM.mat'#OFDM_array_50M_signal_100M_fs500M_16384QAM
             data = loadmat(data_file)
             xorg = data['x'][0:]
-            yorg = data['y'][0:]
+            yorg = data['y_woDPD'][0:]
         elif signal == 'ILC_OFDM_array_100M_16384':
             fs = 500e6
             BW = 100e6
